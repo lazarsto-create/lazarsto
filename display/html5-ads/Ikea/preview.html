@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ads Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: #f3f4f6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .preview-shell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    /* ── toolbar ── */
+    .toolbar-container {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      padding: 10px 14px;
+      position: sticky;
+      top: 24px;
+      z-index: 100;
+      width: 100%;
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .toolbar-title { font-weight: 700; margin-right: 8px; }
+    .toolbar label  { font-weight: 500; }
+    .toolbar select {
+      font-size: 12px; padding: 3px 6px;
+      border-radius: 4px; border: 1px solid #d1d5db; background: #ffffff;
+    }
+    #cta-input {
+      font-size: 12px; padding: 3px 6px;
+      border-radius: 4px; border: 1px solid #d1d5db; width: 70px;
+    }
+    .toolbar button {
+      font-size: 11px; padding: 3px 8px;
+      border-radius: 4px; border: 1px solid #d1d5db;
+      background: #f9fafb; cursor: pointer;
+    }
+    .toolbar button:hover { background: #eef2ff; }
+
+    /* ── rows ── */
+    .ads-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .ads-row.landscape {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── ad card ── */
+    .ad-container {
+      min-width: 0;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ad-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ad-header h2 {
+      margin: 0; font-size: 14px; font-weight: 700; color: #374151;
+    }
+    .replay-ad-button {
+      font-size: 18px; padding: 4px 8px;
+      border-radius: 4px; border: 1px solid #d1d5db;
+      background: #ffffff; color: #000; cursor: pointer; line-height: 1;
+      flex-shrink: 0;
+    }
+    .replay-ad-button:hover { background: #f3f4f6; border-color: #9ca3af; }
+
+    /* ── scale mechanics ── */
+    .ad-scale-outer {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+    .ad-scale-wrapper {
+      transform-origin: top center;
+      display: block;
+      margin: 0 auto;
+    }
+    .ad-frame {
+      border: 0;
+      overflow: hidden;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-shell" id="preview-shell">
+    <div class="toolbar-container">
+      <div class="toolbar-left">
+        <span class="toolbar-title">Feed preview</span>
+        <label for="csv-select">CSV:</label>
+        <select id="csv-select"></select>
+        <label for="products-select">Products:</label>
+        <select id="products-select">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+        <label for="cta-input">CTA:</label>
+        <input id="cta-input" type="text" placeholder="Shop Now" />
+        <label for="header-image-select">Header image:</label>
+        <select id="header-image-select"></select>
+        <button id="header-button" type="button">Upload…</button>
+        <input id="header-file" type="file" accept="image/*" style="display:none" />
+        <label for="header-video-select">Header video:</label>
+        <select id="header-video-select"></select>
+        <button id="header-video-button" type="button">Upload…</button>
+        <input id="header-video-file" type="file" accept="video/*" style="display:none" />
+        <button id="download-zip-button" type="button" style="background:#1a56db;color:#fff;border-color:#1a56db;font-weight:600;">⬇ Download ZIP</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async function () {
+
+      const shell = document.getElementById('preview-shell');
+
+      // ── load ad list from manifest ────────────────────────────
+      let adSizes = [];
+      try {
+        const res = await fetch('ads/list.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        adSizes = await res.json();
+      } catch (e) {
+        shell.insertAdjacentHTML('beforeend',
+          `<p style="color:red;padding:16px">Could not load ads/list.json: ${e.message}</p>`);
+        return;
+      }
+
+      // ── group into rows ───────────────────────────────────────
+      // portrait  (h >= w): group in pairs, side by side
+      // landscape (w >  h): group in pairs, side by side
+      function isPortrait(size) {
+        const [w, h] = size.split('x').map(Number);
+        return h >= w;
+      }
+      function chunk(arr, n) {
+        const out = [];
+        for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n));
+        return out;
+      }
+
+      const portrait  = adSizes.filter(s =>  isPortrait(s));
+      const landscape = adSizes.filter(s => !isPortrait(s));
+
+      // portrait ads all in one row (nowrap, scale down together)
+      // landscape ads each in their own row
+      const rows = [
+        ...(portrait.length  ? [{ sizes: portrait,  cls: '' }]              : []),
+        ...landscape.map(s  => ({ sizes: [s],        cls: 'landscape' })),
+      ];
+
+      rows.forEach(group => {
+        const row = document.createElement('div');
+        row.className = ('ads-row ' + group.cls).trim();
+
+        group.sizes.forEach(size => {
+          const [adW, adH] = size.split('x').map(Number);
+          const container = document.createElement('div');
+          container.className = 'ad-container';
+          container.innerHTML = `
+            <div class="ad-header">
+              <h2>Ad Preview – ${size}</h2>
+              <button class="replay-ad-button" data-ad="${size}">↻</button>
+            </div>
+            <div class="ad-scale-outer">
+              <div class="ad-scale-wrapper" data-ad-width="${adW}" data-ad-height="${adH}">
+                <iframe
+                  class="ad-frame"
+                  data-size="${size}"
+                  src="ads/${size}/index.html"
+                  width="${adW}"
+                  height="${adH}"
+                  scrolling="no"
+                ></iframe>
+              </div>
+            </div>
+          `;
+          row.appendChild(container);
+        });
+
+        shell.appendChild(row);
+      });
+
+      // ── scaling (shrink only, never upscale) ─────────────────
+      function scaleAds() {
+        document.querySelectorAll('.ad-scale-wrapper').forEach(wrapper => {
+          const adW   = parseInt(wrapper.dataset.adWidth);
+          const adH   = parseInt(wrapper.dataset.adHeight);
+          const outer = wrapper.parentElement;
+          const available = outer.clientWidth;
+          if (!available) return;
+          const scale = Math.min(1, available / adW);
+          wrapper.style.width     = adW + 'px';
+          wrapper.style.height    = adH + 'px';
+          wrapper.style.transform = scale < 1 ? `scale(${scale})` : '';
+          outer.style.height      = (adH * scale) + 'px';
+        });
+      }
+
+      window.addEventListener('resize', scaleAds);
+      requestAnimationFrame(() => requestAnimationFrame(scaleAds));
+
+      // ── toolbar wiring ────────────────────────────────────────
+      const csvSelect         = document.getElementById('csv-select');
+      const productsSelect    = document.getElementById('products-select');
+      const ctaInput          = document.getElementById('cta-input');
+      const headerButton      = document.getElementById('header-button');
+      const headerFile        = document.getElementById('header-file');
+      const headerVideoButton = document.getElementById('header-video-button');
+      const headerVideoFile   = document.getElementById('header-video-file');
+      const adFrames          = document.querySelectorAll('.ad-frame');
+
+      // persisted header media state
+      let headerMediaUrl  = null;  // blob URL
+      let headerMediaType = null;  // 'image' | 'video'
+
+      function applyHeaderMedia(doc) {
+        if (!headerMediaUrl) return;
+        const img   = doc.querySelector('.table-img img');
+        const video = doc.querySelector('.table-img .header-video');
+        if (!img || !video) return;
+        if (headerMediaType === 'image') {
+          img.src = headerMediaUrl;
+          img.style.display   = 'block';
+          video.style.display = 'none';
+        } else {
+          video.src = headerMediaUrl;
+          video.style.display = 'block';
+          img.style.display   = 'none';
+          video.currentTime = 0;
+          video.onloadedmetadata = () => {
+            const plays = Math.floor(30 / video.duration);
+            let count = 0;
+            video.loop = false;
+            video.onended = plays > 1 ? () => {
+              count++;
+              if (count < plays) { video.currentTime = 0; video.play().catch(() => {}); }
+            } : null;
+            video.play().catch(() => {});
+          };
+        }
+      }
+
+      function reloadFrame(iframe) {
+        iframe.onload = () => {
+          applyHeaderMedia(iframe.contentWindow.document);
+          iframe.onload = null;
+        };
+        iframe.src = iframe.src;
+      }
+
+      function reloadAds() {
+        adFrames.forEach(f => { if (f) reloadFrame(f); });
+      }
+
+      document.querySelectorAll('.replay-ad-button').forEach(btn => {
+        btn.onclick = function () {
+          const iframe = document.querySelector(`.ad-frame[data-size="${this.dataset.ad}"]`);
+          if (iframe) reloadFrame(iframe);
+        };
+      });
+
+      function withAdDocs(cb) {
+        adFrames.forEach(f => {
+          if (!f || !f.contentWindow) return;
+          const doc = f.contentWindow.document;
+          if (doc && (doc.readyState === 'complete' || doc.readyState === 'interactive')) {
+            cb(doc);
+          } else {
+            f.onload = () => cb(f.contentWindow.document);
+          }
+        });
+      }
+
+      if (csvSelect) {
+        // load csv list from manifest
+        try {
+          const res = await fetch('csv/list.json');
+          if (res.ok) {
+            const csvFiles = await res.json();
+            csvFiles.forEach(file => {
+              const opt = document.createElement('option');
+              opt.value = `csv/${file}`;
+              opt.textContent = file.replace(/\.csv$/i, '').replace(/[-_]/g, ' ');
+              csvSelect.appendChild(opt);
+            });
+          }
+        } catch (e) {
+          console.warn('Could not load csv/list.json', e);
+        }
+        const savedCsv = localStorage.getItem('adCsvPath') || (csvSelect.options[0]?.value ?? '');
+        if (savedCsv) csvSelect.value = savedCsv;
+        csvSelect.onchange = () => {
+          localStorage.setItem('adCsvPath', csvSelect.value);
+          reloadAds();
+        };
+      }
+
+      if (productsSelect) {
+        productsSelect.value = parseInt(localStorage.getItem('adProducts')) || 3;
+        productsSelect.onchange = () => {
+          localStorage.setItem('adProducts', productsSelect.value);
+          reloadAds();
+        };
+      }
+
+      if (ctaInput) {
+        ctaInput.value = localStorage.getItem('adCtaText') || 'Shop Now';
+        const applyCta = () => {
+          withAdDocs(doc => {
+            const span = doc.querySelector('.cta-text');
+            const cta  = doc.querySelector('.cta');
+            if (span) span.textContent = ctaInput.value;
+            if (cta)  cta.style.display = ctaInput.value.trim() ? 'inline-block' : 'none';
+          });
+        };
+        ctaInput.oninput = () => { localStorage.setItem('adCtaText', ctaInput.value); applyCta(); };
+        applyCta();
+      }
+
+      const headerImageSelect = document.getElementById('header-image-select');
+      if (headerImageSelect) {
+        try {
+          const res = await fetch('header_images/list.json');
+          if (res.ok) {
+            const imgs = await res.json();
+            const none = document.createElement('option');
+            none.value = ''; none.textContent = '— none —';
+            headerImageSelect.appendChild(none);
+            imgs.forEach(file => {
+              const opt = document.createElement('option');
+              opt.value = `header_images/${file}`;
+              opt.textContent = file.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
+              headerImageSelect.appendChild(opt);
+            });
+          }
+        } catch(e) { console.warn('Could not load header_images/list.json', e); }
+        headerImageSelect.onchange = () => {
+          if (!headerImageSelect.value) return;
+          headerMediaUrl  = new URL(headerImageSelect.value, window.location.href).href;
+          headerMediaType = 'image';
+          withAdDocs(doc => applyHeaderMedia(doc));
+        };
+      }
+
+      if (headerButton && headerFile) {
+        headerButton.onclick = () => headerFile.click();
+        headerFile.onchange = () => {
+          const file = headerFile.files[0];
+          if (!file) return;
+          headerMediaUrl  = URL.createObjectURL(file);
+          headerMediaType = 'image';
+          headerImageSelect.value = '';
+          withAdDocs(doc => applyHeaderMedia(doc));
+        };
+      }
+
+      const headerVideoSelect = document.getElementById('header-video-select');
+      if (headerVideoSelect) {
+        try {
+          const res = await fetch('header_video/list.json');
+          if (res.ok) {
+            const vids = await res.json();
+            const none = document.createElement('option');
+            none.value = ''; none.textContent = '— none —';
+            headerVideoSelect.appendChild(none);
+            vids.forEach(file => {
+              const opt = document.createElement('option');
+              opt.value = `header_video/${file}`;
+              opt.textContent = file.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
+              headerVideoSelect.appendChild(opt);
+            });
+          }
+        } catch(e) { console.warn('Could not load header_video/list.json', e); }
+        headerVideoSelect.onchange = () => {
+          if (!headerVideoSelect.value) return;
+          headerMediaUrl  = new URL(headerVideoSelect.value, window.location.href).href;
+          headerMediaType = 'video';
+          withAdDocs(doc => applyHeaderMedia(doc));
+        };
+      }
+
+      if (headerVideoButton && headerVideoFile) {
+        headerVideoButton.onclick = () => headerVideoFile.click();
+        headerVideoFile.onchange = () => {
+          const file = headerVideoFile.files[0];
+          if (!file) return;
+          headerMediaUrl  = URL.createObjectURL(file);
+          headerMediaType = 'video';
+          if (headerVideoSelect) headerVideoSelect.value = '';
+          withAdDocs(doc => applyHeaderMedia(doc));
+        };
+      }
+      // ── Download ZIP for Google Studio ────────────────────────
+      document.getElementById('download-zip-button').onclick = async function () {
+        const btn = this;
+        btn.disabled = true;
+        btn.textContent = '⏳ Building…';
+        try {
+          const zip = new JSZip();
+
+          // Google Studio animation.js template (replaces CSV fetch)
+          function buildStudioAnimationJs(originalJs) {
+            const studioInit = `// Google Studio DCO – dynamic content via Enabler
+function loadDynamicContent() {
+  var feed = dynamicContent.Feed_Name;
+  var count = Math.min(window.products || 3, feed.length);
+  var selectedItems = [];
+  for (var i = 0; i < count; i++) {
+    var row = feed[i];
+    selectedItems.push({
+      image3:  row.productImage  ? row.productImage.trim()  : '',
+      data8:   row.Headline      ? row.Headline.trim()      : '',
+      price16: row.Description   ? row.Description.trim()  : '',
+      price4:  row.price         ? row.price.trim()        : '',
+      url:     row.URL           ? row.URL.trim()          : ''
+    });
+  }
+  window.selectedItems = selectedItems;
+  window.ctaText = (feed[0] && feed[0].CTA_Text) ? feed[0].CTA_Text.trim() : (window.ctaText || 'Shop Now');
+  buildCarousel(selectedItems);
+}
+
+`;
+            // Extract everything after the IIFE wrapper opening and before the closing
+            // Replace the async IIFE with buildCarousel function + loadDynamicContent
+            let js = originalJs;
+            // Remove the outer async IIFE wrapper: (async function loadFeedAndImages(){ try{ ... } catch(err){...} })();
+            js = js.replace(/^\(async function loadFeedAndImages\(\)\{[\s\S]*?try\{[\s\S]*?const csvPath[\s\S]*?const raw = await fetch[\s\S]*?window\.feed = feedArr;[\s\S]*?const images = feedArr[\s\S]*?window\.images = images;[\s\S]*?function getRandomItems[\s\S]*?\}[\s\S]*?const requested[\s\S]*?const count[\s\S]*?const selectedItems = getRandomItems[\s\S]*?window\.selectedItems = selectedItems;[\s\S]*?console\.log[^;]*;/, '');
+            // Wrap remaining carousel build code in buildCarousel function
+            js = js.replace(/^[\s\S]*?(\/\/ build carousel)/, 'function buildCarousel(selectedItems) {\n  // build carousel');
+            js = js.replace(/\/\/ start autoplay once built\s*\n\s*startAuto\(\);[\s\S]*?\}\s*\}\s*catch[\s\S]*?\}\s*\}\s*\)\(\);\s*$/, '  // start autoplay once built\n  startAuto();\n}');
+            return studioInit + js;
+          }
+
+          // Google Studio index.html transformer
+          function buildStudioIndexHtml(originalHtml) {
+            // Remove localStorage/window init script block
+            let html = originalHtml.replace(/<script>[\s\S]*?window\.products[\s\S]*?<\/script>/, '');
+            // Replace GSAP + animation.js scripts with Enabler + init
+            html = html.replace(
+              /<script src="https:\/\/cdnjs[^"]+gsap[^"]+"><\/script>\s*<script src="animation\.js"><\/script>/,
+              `<script src="https://s0.2mdn.net/ads/studio/Enabler.js"><\/script>\n  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"><\/script>\n  <script src="animation.js"><\/script>\n  <script>\n    window.onload = function () {\n      if (Enabler.isInitialized()) { enablerInitHandler(); }\n      else { Enabler.addEventListener(studio.events.StudioEvent.INIT, enablerInitHandler); }\n    };\n    function enablerInitHandler() {\n      if (Enabler.isPageLoaded()) { showAd(); }\n      else { Enabler.addEventListener(studio.events.StudioEvent.VISIBLE, showAd); }\n    }\n    function showAd() { loadDynamicContent(); }\n  <\/script>`
+            );
+            return html;
+          }
+
+          for (const size of adSizes) {
+            const folder = zip.folder(size);
+            const base = `ads/${size}/`;
+
+            // Files to copy as-is
+            const assets = ['style.css', 'ikea.svg', 'arrow.svg',
+              'fonts/Noto IKEA Latin Bold.woff2',
+              'fonts/Noto IKEA Latin Regular.woff2'];
+
+            await Promise.all(assets.map(async f => {
+              try {
+                const r = await fetch(base + f);
+                if (!r.ok) return;
+                const blob = await r.blob();
+                folder.file(f, blob);
+              } catch(e) { /* skip missing */ }
+            }));
+
+            // Transform index.html
+            const htmlRes = await fetch(base + 'index.html');
+            const htmlText = await htmlRes.text();
+            folder.file('index.html', buildStudioIndexHtml(htmlText));
+
+            // Transform animation.js
+            const jsRes = await fetch(base + 'animation.js');
+            const jsText = await jsRes.text();
+            folder.file('animation.js', buildStudioAnimationJs(jsText));
+          }
+
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'ads-google-studio.zip';
+          a.click();
+        } catch(e) {
+          alert('ZIP export failed: ' + e.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '⬇ Download ZIP';
+        }
+      };
+    });
+  </script>
+</body>
+</html>
