@@ -9,8 +9,8 @@
     <link rel="stylesheet" type="text/css" href="styles.css">
     <link rel="stylesheet" href="">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
-    <script src="https://static.pexi.nl/pexi.js"></script>
+    <script src="../../../gsap.min.js"></script>
+    
     <script src="manifest.js"></script>
     
 
@@ -43,7 +43,7 @@
             function onClick() {
                 window.clickTag = grid8player.getExitUrl();
 
-                PEXI.click(clickTag);
+                window.PEXI?.click(clickTag);
             }
 
         </script>
@@ -146,6 +146,11 @@ img[src$='no.png'].carousel{
 
     var queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
+    // Portfolio feed defaults
+    for(const [key,value] of Object.entries({"s0_brand":"de_Morgen","s0_bg_color":"f4c6bd","s0_CTA":"Speel direct","s0_bg_image":"../../images/no.png","s0_card_1":"../../images/img1.jpeg","s0_card_2":"../../images/img2.jpeg","s0_card_3":"../../images/img3.jpeg","s0_heading_1_copy":"Daag uw brein uit met onze puzzels","s0_heading_2_copy":"Houd uw brein fit met onze puzzels","s0_image":"../../images/front.png","s0_image_show":"show","s0_subheading_1":"Elke dag nieuwe opgaven","s0_subheading_2":"Elke dag nieuwe opgaven","social_shade":"#2f2f2f"})){
+      if(!urlParams.has(key))urlParams.set(key,value)
+    }
+    // End portfolio feed
     let dynamicData = {};
      urlParams.forEach((value, key) => {
         if (key.indexOf("copy") != -1) {

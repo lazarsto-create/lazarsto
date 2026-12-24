@@ -3,7 +3,7 @@
   try{
     const csvPath = window.currentCsvPath || '../../csv/ikea-Tables.csv';
     console.log('fetching CSV from',csvPath);
-    const raw = location.protocol==='file:' ? await new Promise((resolve,reject)=>{
+    const bundledFeed = () => new Promise((resolve,reject)=>{
       const script=document.createElement('script');
       script.src='../../csv/preview-tables.js';
       script.onload=()=>{
@@ -13,10 +13,18 @@
       };
       script.onerror=reject;
       document.head.append(script);
-    }) : await fetch(csvPath).then(r=>{
+    });
+    let raw;
+    try {
+      if(location.protocol==='file:') throw Error('Local preview');
+      raw=await fetch(csvPath,typeof AbortSignal==='undefined'?{}:{signal:AbortSignal.timeout(3500)}).then(r=>{
       if(!r.ok) throw new Error('HTTP status '+r.status);
       return r.text();
-    });
+      });
+      if(!raw.includes('productImage') || !raw.trim().includes('\n'))throw Error('Invalid CSV');
+    } catch {
+      raw=await bundledFeed();
+    }
     console.log('csv loaded, length', raw.length);
     window.feed = raw;
 
@@ -91,6 +99,21 @@
     const requested = Number.isInteger(window.products) ? window.products : parseInt(window.products) || 3;
     const count = Math.max(1, Math.min(requested, 5));
     const selectedItems = getRandomItems(images, count);
+    // Keep product text, price and link together if the image host is down.
+    if(typeof Image==='function'){
+      const available=await Promise.all(selectedItems.map(item=>new Promise(resolve=>{
+        const img=new Image();
+        const timer=setTimeout(()=>resolve(false),1200);
+        img.onload=()=>{clearTimeout(timer);resolve(true)};
+        img.onerror=()=>{clearTimeout(timer);resolve(false)};
+        img.src=item.image3;
+      })));
+      if(available.includes(false)){
+        const name=csvPath.split('/').pop().replace('.csv','');
+        const base=['ikea-Tables','ikea-garden-furniture','ikea-Food-containers'].includes(name)?name:'ikea-Tables';
+        selectedItems.splice(0,count,...images.slice(0,count).map((item,i)=>({...item,image3:'../../csv/'+base+'-'+i+'.jpg'})));
+      }
+    }
     window.selectedItems = selectedItems;
     console.log(`${count} random items:`, selectedItems);
     

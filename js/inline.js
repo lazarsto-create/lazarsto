@@ -45,7 +45,7 @@ export function inlineViewer(all,visible,reduced,resize){
   function listen(el,fn,event='click'){el?.addEventListener(event,fn,{signal:events.signal})}
   const list=visible().filter(row=>row.dataset.category!=='Weborama')
   if(position)position.textContent=String(list.indexOf(item)+1).padStart(2,'0')+' / '+list.length
-  card.hidden=true
+  card.hidden=false
   card.setAttribute('aria-expanded','true')
   item.classList.add('expanded')
   panel.hidden=false
@@ -174,6 +174,7 @@ export function inlineViewer(all,visible,reduced,resize){
   align(item)
  }
  for(const item of all.filter(row=>row.dataset.category!=='Weborama'))item.querySelector('.card').onclick=()=>{
+  if(active?.item===item)return close()
   const sizes=item.querySelector('select')
   if(sizes&&!location.hash?.startsWith('#project/'+item.id+'/')){
    const query=document.querySelector('#search').value.toLowerCase().replace(/\s*[×x]\s*(?=\d)/g,'x')

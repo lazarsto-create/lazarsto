@@ -115,3 +115,8 @@
 #work .inline-case .viewer[data-artwork]{height:auto;min-height:0;overflow:visible;contain:none}
 .viewer[data-artwork] img{width:100%;max-width:100%;height:auto;display:block}
 #work article[data-category="Content Design"] .stage-wrap:has([data-artwork]) .preview-info{display:none}
+
+#work .grid:not(.compact) .expanded .card{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+#work .expanded .card .art{width:clamp(64px,9vw,112px);flex:none}
+#work .expanded .card .launch{display:none}
+#work .expanded .card .caption{flex:1;min-width:0}

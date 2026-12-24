@@ -16,39 +16,39 @@ export const project = {
              "value": [
                 {
                 "size": "120x600",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "160x600",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                  },
                 {
                 "size": "300x250",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "300x600",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "320x100",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "320x240",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "336x280",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "728x90",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "970x250",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 }
             ]
     },
@@ -60,39 +60,39 @@ export const project = {
              "value": [
                 {
                 "size": "120x600",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "160x600",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                  },
                 {
                 "size": "300x250",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "300x600",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "320x100",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "320x240",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "336x280",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "728x90",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 },
                 {
                 "size": "970x250",
-                "value": "https://app.grid8.com/images/no.png"
+                "value": "images/no.png"
                 }
             ]
         },

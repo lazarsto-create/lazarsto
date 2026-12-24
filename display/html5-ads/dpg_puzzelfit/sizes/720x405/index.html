@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="styles.css">
 
         
-            <script src="https://s0.2mdn.net/ads/studio/cached_libs/gsap_3.11.5_min.js"></script>
+            <script src="../../../gsap.min.js"></script>
             <script src="manifest.js"></script>
             
                 <!-- VARIABLES -->
@@ -149,6 +149,11 @@
 
     var queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
+    // Portfolio feed defaults
+    for(const [key,value] of Object.entries({"s0_brand":"de_Morgen","s0_CTA":"Speel direct","s0_FRAME2":"on","s0_screen_image":"../../images/mobile_screen.jpg","s0_subtitle1":"Speel jouw favoriete puzzels in de Puzzelfit-app","s0_subtitle2":"","s0_title":"Puzzelfit reist met je mee deze zomer"})){
+      if(!urlParams.has(key))urlParams.set(key,value)
+    }
+    // End portfolio feed
     let dynamicData = {};
     urlParams.forEach((value, key) => {
         dynamicData[key] = value;

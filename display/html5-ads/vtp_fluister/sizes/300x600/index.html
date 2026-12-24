@@ -9,8 +9,8 @@
     <link rel="stylesheet" type="text/css" href="styles.css">
     <link rel="stylesheet" href="">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
-    <script src="https://static.pexi.nl/pexi.js"></script>
+    <script src="../../../gsap.min.js"></script>
+    
     <script src="manifest.js"></script>
     
 
@@ -43,7 +43,7 @@
             function onClick() {
                 window.clickTag = grid8player.getExitUrl();
 
-                PEXI.click(clickTag);
+                window.PEXI?.click(clickTag);
             }
 
         </script>
@@ -135,6 +135,11 @@ img[src$='no.png'].carousel{
 
     var queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
+    // Portfolio feed defaults
+    for(const [key,value] of Object.entries({"s0_brand":"de_Morgen","s0_title":"Title sample text","s0_cta":"Click here","s0_articleImage1":"../../images/img1.jpg","s0_articleImage2":"../../images/img2.jpg","s0_articleTtitle1":"Article title sample 1","s0_articleTtitle2":"Article title sample 2","s0_articleSub1":"Article subtitle sample 1","s0_articleSub2":"Article subtitle sample 2","s0_label1":"Label 1","s0_label2":"Label 2"})){
+      if(!urlParams.has(key))urlParams.set(key,value)
+    }
+    // End portfolio feed
     let dynamicData = {};
     /*urlParams.forEach((value, key) => {
         dynamicData[key] = value;
@@ -148,8 +153,8 @@ img[src$='no.png'].carousel{
     })
     var brand = dynamicData["s0_brand"]
     window.brand = brand;
-    dynamicData["s0_bg1"] = "https://static.pexi.nl/dpg-brand&digital/2025%20Fluister%20VTP/bg1_"+size+"_"+brand+".jpg";
-    dynamicData["s0_bg2"] = "https://static.pexi.nl/dpg-brand&digital/2025%20Fluister%20VTP/bg2_"+size+"_"+brand+".png";
+    dynamicData["s0_bg1"] = "def_vk_1_image.jpg";
+    dynamicData["s0_bg2"] = "def_vk_cutout_image.png";
     grid8player.dynamicData = dynamicData;
 
     if (dynamicData['showDebug'] == "true" || dynamicData['grid8'] == "true") {
