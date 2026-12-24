@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DPG Gaspedaal - Banner Display</title>
-    <script src="https://kit.fontawesome.com/560446b760.js" crossorigin="anonymous"></script>
+    
     <style>
         * {
             margin: 0;
@@ -74,71 +74,65 @@
             border: none;
         }
     </style>
-</head>
-<body>
+<link rel="stylesheet" href="../../feed-layout.css">
+<script type="module">import {observeSlots} from '../../feed-layout.js'; observeSlots(document)</script></head>
+<body class="campaign">
     <h1>DPG Gaspedaal - HTML5 Banners</h1>
     <div class="banner-container">
-        <div class="banner-item">
+        <div class="banner-item" style="--card:180px">
             <div class="banner-header">
                 <h2>120x600</h2>
-                <button class="refresh-btn" onclick="refreshBanner('banner-0')" title="Refresh banner"><i class="fa-solid fa-rotate-right"></i></button>
+                <button class="refresh-btn" onclick="refreshBanner('banner-0')" title="Refresh banner">&#8635;</button>
             </div>
-            <div class="banner-frame">
-                <iframe id="banner-0" src="120x600/index.html" width="120" height="600" scrolling="no"></iframe>
+            <div class="banner-frame feed-slot" style="--native:120px;--ratio:0.2;aspect-ratio:120/600"><iframe loading="lazy" title="Banner 120 x 600" id="banner-0" src="120x600/index.html" width="120" height="600" scrolling="no"></iframe>
             </div>
         </div>
-        <div class="banner-item">
+        <div class="banner-item" style="--card:180px">
             <div class="banner-header">
                 <h2>160x600</h2>
-                <button class="refresh-btn" onclick="refreshBanner('banner-1')" title="Refresh banner"><i class="fa-solid fa-rotate-right"></i></button>
+                <button class="refresh-btn" onclick="refreshBanner('banner-1')" title="Refresh banner">&#8635;</button>
             </div>
-            <div class="banner-frame">
-                <iframe id="banner-1" src="160x600/index.html" width="160" height="600" scrolling="no"></iframe>
+            <div class="banner-frame feed-slot" style="--native:160px;--ratio:0.26666666666666666;aspect-ratio:160/600"><iframe loading="lazy" title="Banner 160 x 600" id="banner-1" src="160x600/index.html" width="160" height="600" scrolling="no"></iframe>
             </div>
         </div>
-        <div class="banner-item">
+        <div class="banner-item" style="--card:300px">
             <div class="banner-header">
                 <h2>300x250</h2>
-                <button class="refresh-btn" onclick="refreshBanner('banner-2')" title="Refresh banner"><i class="fa-solid fa-rotate-right"></i></button>
+                <button class="refresh-btn" onclick="refreshBanner('banner-2')" title="Refresh banner">&#8635;</button>
             </div>
-            <div class="banner-frame">
-                <iframe id="banner-2" src="300x250/index.html" width="300" height="250" scrolling="no"></iframe>
+            <div class="banner-frame feed-slot" style="--native:300px;--ratio:1.2;aspect-ratio:300/250"><iframe loading="lazy" title="Banner 300 x 250" id="banner-2" src="300x250/index.html" width="300" height="250" scrolling="no"></iframe>
             </div>
         </div>
-        <div class="banner-item">
+        <div class="banner-item" style="--card:300px">
             <div class="banner-header">
                 <h2>300x600</h2>
-                <button class="refresh-btn" onclick="refreshBanner('banner-3')" title="Refresh banner"><i class="fa-solid fa-rotate-right"></i></button>
+                <button class="refresh-btn" onclick="refreshBanner('banner-3')" title="Refresh banner">&#8635;</button>
             </div>
-            <div class="banner-frame">
-                <iframe id="banner-3" src="300x600/index.html" width="300" height="600" scrolling="no"></iframe>
+            <div class="banner-frame feed-slot" style="--native:300px;--ratio:0.5;aspect-ratio:300/600"><iframe loading="lazy" title="Banner 300 x 600" id="banner-3" src="300x600/index.html" width="300" height="600" scrolling="no"></iframe>
             </div>
         </div>
-        <div class="banner-item">
+        <div class="banner-item" style="--card:320px">
             <div class="banner-header">
                 <h2>320x240</h2>
-                <button class="refresh-btn" onclick="refreshBanner('banner-4')" title="Refresh banner"><i class="fa-solid fa-rotate-right"></i></button>
+                <button class="refresh-btn" onclick="refreshBanner('banner-4')" title="Refresh banner">&#8635;</button>
             </div>
-            <div class="banner-frame">
-                <iframe id="banner-4" src="320x240/index.html" width="320" height="240" scrolling="no"></iframe>
+            <div class="banner-frame feed-slot" style="--native:320px;--ratio:1.3333333333333333;aspect-ratio:320/240"><iframe loading="lazy" title="Banner 320 x 240" id="banner-4" src="320x240/index.html" width="320" height="240" scrolling="no"></iframe>
             </div>
         </div>
-        <div class="banner-item">
+        <div class="banner-item" style="--card:728px">
             <div class="banner-header">
                 <h2>728x90</h2>
-                <button class="refresh-btn" onclick="refreshBanner('banner-5')" title="Refresh banner"><i class="fa-solid fa-rotate-right"></i></button>
+                <button class="refresh-btn" onclick="refreshBanner('banner-5')" title="Refresh banner">&#8635;</button>
             </div>
-            <div class="banner-frame">
-                <iframe id="banner-5" src="728x90/index.html" width="728" height="90" scrolling="no"></iframe>
+            <div class="banner-frame feed-slot" style="--native:728px;--ratio:8.088888888888889;aspect-ratio:728/90"><iframe loading="lazy" title="Banner 728 x 90" id="banner-5" src="728x90/index.html" width="728" height="90" scrolling="no"></iframe>
             </div>
         </div>
-        <div class="banner-item">
+        <div class="banner-item" style="--card:970px">
             <div class="banner-header">
                 <h2>970x250</h2>
-                <button class="refresh-btn" onclick="refreshBanner('banner-6')" title="Refresh banner"><i class="fa-solid fa-rotate-right"></i></button>
+                <button class="refresh-btn" onclick="refreshBanner('banner-6')" title="Refresh banner">&#8635;</button>
             </div>
-            <div class="banner-frame">
-                <iframe id="banner-6" src="970x250/index.html" width="970" height="250" scrolling="no"></iframe>
+            <div class="banner-frame feed-slot" style="--native:970px;--ratio:3.88;aspect-ratio:970/250"><iframe loading="lazy" title="Banner 970 x 250" id="banner-6" src="970x250/index.html" width="970" height="250" scrolling="no"></iframe>
             </div>
         </div>
     </div>

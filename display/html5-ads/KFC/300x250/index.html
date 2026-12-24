@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<script src="../../../native-stage.js"></script>
 <meta charset="UTF-8">
 <meta name="authoring-tool" content="Adobe_Animate_CC">
 <meta name="ad.size" content="width=300,height=250">
@@ -47,7 +48,7 @@ function handleComplete(evt,comp) {
 		createjs.Ticker.addEventListener("tick", stage);
 	}	    
 
-	AdobeAn.makeResponsive(false,'both',false,1,[canvas]);	
+	setNativeStage(canvas, stage, lib.properties);	
 
 	AdobeAn.compositionLoaded(lib.properties.id);
 	fnStartAnimation();
@@ -79,6 +80,7 @@ function handleComplete(evt,comp) {
 	}
 		
 	</style>
+<style data-preview-size>html{margin:0;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0}</style>
 </head>
 <body onload="init();" style="margin:0px;">
 	<a id="banner" href="javascript:void window.open(window.clickTag)">

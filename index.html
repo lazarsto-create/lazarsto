@@ -1,128 +1,961 @@
-<!DOCTYPE html>
-<html lang="en" class="no-touch">
+<!doctype html>
+<html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BL4888PM60"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-BL4888PM60');
-</script>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<title>Lazar Stojkovic - Digital Design - LazarSto.com</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-
-<!-- Favicon and touch icons -->
-<link rel="icon" type="image/svg+xml" href="/images/logo.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/logo.svg">
-<link rel="manifest" href="/site.webmanifest">
-
-<link rel="stylesheet" href="./css/styles.css">
-<script src="https://kit.fontawesome.com/560446b760.js" crossorigin="anonymous"></script>
-<script src="./js/jquery-1.11.0.min.js"></script>
-<script src="./js/fastclick.js"></script>
-<script src="./js/scripts.js"></script>
-<!--[if lt IE 9]>
-        <script src="https://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-        <![endif]-->
-
-<link href="./css/fonts.css" rel="stylesheet" type="text/css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazar Stojković — Creative Developer &amp; Motion Designer</title>
+<meta name="description" content="Lazar Stojković, creative developer in Niš, Serbia. Explore HTML5 display campaigns, dynamic creative optimization, GSAP animation and editorial design.">
+<link rel="canonical" href="https://lazarsto.com/">
+<meta property="og:title" content="Lazar Stojković — Creative Developer">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lazarsto.com/">
+<meta property="og:description" content="Selected work in dynamic advertising, motion and editorial design.">
+<meta property="og:image" content="https://lazarsto.com/assets/images/ikea_dco.jpg">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/work.css">
+<script type="module" src="js/main.js"></script>
+<link rel="stylesheet" href="css/showcase.css">
+<link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/studio.css">
+<meta property="og:image:alt" content="IKEA dynamic product ads across formats">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lazar Stojković","jobTitle":"Creative Developer","url":"https://lazarsto.com/","sameAs":["https://www.linkedin.com/in/lazar-stojkovic-369867a/"],"knowsAbout":["HTML5 advertising","Dynamic creative optimization","Motion design","Editorial design"]}</script>
+<link rel="stylesheet" href="css/mobile-preview.css">
+<link rel="stylesheet" href="css/motion.css">
 </head>
-<body class="screen--standard">
-<nav class="menu">
-<div class="menu__inner container">
-<ul class="menu__items">
-<li class="menu__item"><a class="internal" href="#intro">Hello</a></li>
-<li class="menu__item"><a class="internal" href="#about">About</a></li>
-<li class="menu__item"><a class="internal" href="#skills">Skills</a></li>
-<li class="menu__item"><a class="internal" href="#portfolio">Work</a></li>
-<li class="menu__item"><a class="internal" href="#contact">Contact</a></li>
-</ul>
+<body id="top">
+<a href="#work" class="skip">Skip to projects</a>
+<header class="wrap">
+<a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="36" height="36">Lazar Stojković</a>
+<button id="menu" aria-expanded="false" aria-controls="mainNav">Menu</button><nav id="mainNav" aria-label="Main">
+<details class="work-menu"><summary>Work</summary>
+<a href="#showcase" data-filter="All">Showcase</a></details>
+<a href="#about">About</a><a href="#skills">Skills</a></nav>
+<a href="#contact" class="pill">Let’s talk <span>↗</span></a>
+</header>
+<main>
+<section id="intro" class="hero wrap" aria-label="Introduction">
+<div class="intro">
+<div class="mono place"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10h18"/></svg>Niš, Serbia <time></time></div>
+<h1><span>Creative</span> <span>Developer<i>.</i></span></h1>
+<p>I build HTML5 ads for agencies, from playable banners to product campaigns driven by live data.</p>
+<div class="actions"><a href="#work" class="pill" data-filter="All">View work <span>↓</span></a><button class="under" id="try-ads" aria-controls="demo" aria-expanded="false"><span aria-hidden="true">▷</span> Try live ads</button></div>
 </div>
-</nav>
-
-<div class="item item--compas">
-	<img class="item" src="./images/compas.png" alt="">
-	<img class="item needle" src="./images/compas-needle.png" alt="" data-first-enter-image="true">
-</div>
-
-<section id="intro" class="container block block--intro">
-<h1>digital marketing<br>creative agency<br>banner motion<br>Web ads</h1>
-<h2>Animated social & display ads for the world's number one traffic app</h2>
-<p>Hello, I'm Lazar, a creative developer with a foundation in marketing and advertising. I specialize in building a broad spectrum of web advertising—from static to animated, interactive to expandable—and, most notably,<b>dynamic DCO (Dynamic Creative Optimization) banner ads.</b> These intelligent ads pull live content from <b>JSON, XML</b>, or <b>CSV</b> feeds to automatically generate highly personalized and timely ad content.</p>
-<p>Take a look my <a href="#portfolio" class="internal">online portfolio</a> and if you are interested, you can <a href="#contact" class="internal">contact&nbsp;me</a>.</p>
+<div class="stage" aria-hidden="true"><div id="object"></div></div>
+<section id="demo" aria-label="Live banner samples" hidden>
+<div class="demo-head"><span class="mono">Live HTML5 · 300 × 250</span><button class="demo-close" aria-label="Close live ads">×</button></div>
+<div class="demo-tabs" role="group" aria-label="Choose campaign"><button aria-pressed="true" data-case="p01" data-file="display/html5-ads/Ikea/ads/300x250/index.html">IKEA</button><button aria-pressed="false" data-case="p39" data-file="display/html5-ads/Allianz_Bolt/300x250/index.html">Allianz</button><button aria-pressed="false" data-case="p09" data-file="display/html5-ads/CCV_Services/300x250/index.html">CCV</button></div>
+<div class="demo-frame"></div>
+<div class="demo-footer"><button id="replay-ad">↻ Replay</button><a id="see-case" href="#project/p01/300x250">View campaign →</a></div>
 </section>
-
-<section id="about" class="container block block--about">
-<h2>A bit about me...</h2>
-<p>I deliver banner sets for <b>GDN, IAB, Pexi, AdForm, Weborama</b>, and virtually any advertising platform. Whether it's a simple static ad or a complex, data-driven dynamic banner connected to JSON, XML, or CSV feeds, I can bring your campaign to life with precise animation and flawless execution.</p>
-<p>With more than 20 years of experience, I've had the privilege to work with world's leading brands and top creative agencies, including:
-<b>Allianz, HEMA, DPG Media, Ziggo, MediaMarkt, Univé, AT&T, Carrefour, Citroën, Diesel, Electrolux, Erste Bank, FedEx, Givenchy, Hermès, Hyundai, Jean Paul Gaultier, Kenzo, Kia, L'Oréal, McDonald's, Nespresso, Nutella, Omega, Paco Rabanne, Prada, Samsonite, PlayStation, Swatch, Ubisoft, Dior, Heineken, Lancôme, Nikon, Renault, Volkswagen, Yves Rocher</b> … and many more.</p>
+<div class="rail">
+<a href="#work" class="mono explore" data-filter="All"><span>↓</span> Scroll to explore</a>
+<div class="controls">
+<span class="mono" aria-live="polite" id="figure">Fig. 01 / Knot</span>
+<button id="previous" aria-label="Previous sculpture">←</button>
+<button id="play" aria-label="Pause motion" hidden><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg></button>
+<button id="next" aria-label="Next sculpture">→</button>
+</div></div>
 </section>
-
-<section id="skills" class="container block block--skills">
-<h2>Skills:</h2>
-<ul class="list">
-<li class="list__item"><i class="list__item__icon fa-solid fa-angle-right"></i><b>DCO</b> dynamic creatives optimization Ads</li>
-<li class="list__item"><i class="list__item__icon fa-solid fa-angle-right"></i><b>Display Ads</b> Animated banners</li>
-<li class="list__item"><i class="list__item__icon fa-solid fa-angle-right"></i><b>Weborama</b> All kind of weborama ads</li>
-</ul>
-<h2>Tools:</h2>
-<ul class="list">
-<li class="list__item"><i class="list__item__icon fa-solid fa-angle-right"></i><b>Software</b> (Sublime Text, Photoshop, Illustrator, XD, After Effects, Animate, Audition, Media Encoder, Acrobat)</li>
-<li class="list__item"><i class="list__item__icon fa-solid fa-angle-right"></i><b>Online apps</b> (Weborama, Google Studio, Pexi, DCO, Slack)</li>
-<li class="list__item"><i class="list__item__icon fa-solid fa-angle-right"></i><b>Programming</b> (HTML5, CSS3, JavaScript, GSAP, Createjs)</li>
-</ul>
+<section id="work" class="wrap block"><div id="portfolio"></div>
+<div class="sectionHead"><h2 id="showcase" tabindex="-1">Showcase<i>.</i></h2><input id="search" type="search" aria-label="Search projects" placeholder="Brand, format or size"> </div><div class="tools"><div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">DCO</button><button aria-pressed="false">Playable</button><button aria-pressed="false">HTML5</button><button aria-pressed="false">Motion</button><button aria-pressed="false">Weborama</button></div></div>
+<div class="count"><span id="total" role="status"></span><button id="reset" hidden>Clear filters ×</button></div><div class="grid"><article id="p01" data-category="DCO" data-search="IKEA Product feed banners DCO · HTML5 · ANIMATION CSV feed 160x600 300x250 300x600 728x90 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p01" aria-label="Preview IKEA — Product feed banners">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/ikea_dco.jpg" alt="IKEA carousel ads showing product prices and images in two different sizes"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>IKEA<small>Product feed banners</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">DCO<span aria-hidden="true"> / </span>CSV feed</span></button>
+ <section class="inline-case" hidden id="case-p01" aria-labelledby="title-p01">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">DCO · HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p01">IKEA<br><span>Product feed banners</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="160x600" value="display/html5-ads/Ikea/ads/160x600/index.html">160 × 600</option><option data-size="300x250" value="display/html5-ads/Ikea/ads/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/Ikea/ads/300x600/index.html">300 × 600</option><option data-size="728x90" value="display/html5-ads/Ikea/ads/728x90/index.html">728 × 90</option><option data-size="970x250" value="display/html5-ads/Ikea/ads/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/Ikea/preview.html">Replay ↻</button>
+ <button class="feed">Explore feed</button></div>
+ <p>A dining chair and a storage box have very different proportions. I built a carousel that reads names, prices and images from the same CSV feed, with layouts for five ad sizes. Switch the product list in the preview to see the template update.</p>
+ <div class="specs">CSV feed<br>160 × 600 · 300 × 250 · 300 × 600 · 728 × 90 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/Ikea/preview.html" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="unive-game" data-category="Playable" data-search="Univé Veilig op Weg HTML5 · CreateJS · Interactive  300x600 320x400 320x480 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-unive-game" aria-label="Play Univé — Veilig op Weg">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/playable.jpg" alt="Univé driving score displayed on a phone"><span class="launch">Play ↗</span></span>
+ <span class="caption"><span>Univé<small>Veilig op Weg</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Playable<span aria-hidden="true"> / </span>4 formats</span></button>
+ <section class="inline-case" hidden id="case-unive-game" aria-labelledby="title-unive-game">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ <button type="button" data-steer="-1" aria-label="Steer left" disabled>←</button>
+ <div class="mono frame-size"></div>
+ <button type="button" data-steer="1" aria-label="Steer right" disabled>→</button>
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · CreateJS · Interactive</div><h3 tabindex="-1" id="title-unive-game">Univé<br><span>Veilig op Weg</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="300x600" value="display/html5-ads/unive-game/300x600/index.html">300 × 600</option><option data-size="320x400" value="display/html5-ads/unive-game/320x400/index.html">320 × 400</option><option data-size="320x480" value="display/html5-ads/unive-game/320x480/index.html">320 × 480</option><option data-size="970x250" value="display/html5-ads/unive-game/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="">Replay ↻</button>
+ </div>
+ <p>Steer with the left and right controls. Switch between four placements to try the same driving interaction in portrait and landscape.</p>
+ <div class="specs">4 formats<br>300 × 600 · 320 × 400 · 320 × 480 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ </div>
+ </div></div></section></article><article id="p39" data-category="HTML5" data-search="Allianz Bolt campaign HTML5 · ANIMATION  160x600 300x250 300x600 320x328 728x90 800x250 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p39" aria-label="Preview Allianz — Bolt campaign">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/Allianz_Bolt.jpg" alt="Allianz creative with a runner and a phone showing the Go button"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>Allianz<small>Bolt campaign</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>7 formats</span></button>
+ <section class="inline-case" hidden id="case-p39" aria-labelledby="title-p39">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p39">Allianz<br><span>Bolt campaign</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="160x600" value="display/html5-ads/Allianz_Bolt/160x600/index.html">160 × 600</option><option data-size="300x250" value="display/html5-ads/Allianz_Bolt/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/Allianz_Bolt/300x600/index.html">300 × 600</option><option data-size="320x328" value="display/html5-ads/Allianz_Bolt/320x328/index.html">320 × 328</option><option data-size="728x90" value="display/html5-ads/Allianz_Bolt/728x90/index.html">728 × 90</option><option data-size="800x250" value="display/html5-ads/Allianz_Bolt/800x250/index.html">800 × 250</option><option data-size="970x250" value="display/html5-ads/Allianz_Bolt/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/Allianz_Bolt/">Replay ↻</button>
+ </div>
+ <p>I adapted the campaign across seven placements, from a 160 × 600 skyscraper to a 970 × 250 billboard. The challenge was keeping the runner, phone and call to action readable as the composition changed from portrait to landscape.</p>
+ <div class="specs">7 formats<br>160 × 600 · 300 × 250 · 300 × 600 · 320 × 328 · 728 × 90 · 800 × 250 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/Allianz_Bolt/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p04" data-category="Motion" data-search="CCV Pedal Do Sell Video Motion ">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p04" aria-label="Watch CCV — Pedal Do Sell">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/CCV_Pedal.jpg" alt="CCV payment terminal and mobile phone at a café"><span class="launch">Watch ↗</span></span>
+ <span class="caption"><span>CCV<small>Pedal Do Sell</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Motion<span aria-hidden="true"> / </span>YouTube</span></button>
+ <section class="inline-case" hidden id="case-p04" aria-labelledby="title-p04">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer" data-motion="portrait"></div><div class="preview-info">
+ <a class="watch-youtube" href="https://www.youtube.com/watch?v=OBTLxyx0JfY" aria-label="Watch CCV — Pedal Do Sell on YouTube">Watch on YouTube ↗</a>
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">Video Motion</div><h3 tabindex="-1" id="title-p04">CCV<br><span>Pedal Do Sell</span></h3>
+ 
+ <div class="format-bar">
+ <button class="pill start" data-src="https://www.youtube-nocookie.com/embed/OBTLxyx0JfY?playsinline=1">Replay ↻</button>
+ </div>
+ <p>For CCV’s Dutch social campaign, I worked in a square 1080 × 1080 frame. The motion has to give each selling point enough time to register before the next message appears.</p>
+ <div class="specs">YouTube</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://youtube.com/shorts/OBTLxyx0JfY" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p15" data-category="Weborama" data-search="Ziggo Page takeover Weborama APTO ">
+<a class="card" href="https://previewer.weborama.nl/preview/mDW0" target="_blank" rel="noopener noreferrer" aria-label="View Ziggo — Page takeover on Weborama (opens in a new tab)"> <span class="art"><img loading="lazy" decoding="async" src="assets/images/ziggo_hpto.jpg" alt="Orange Ziggo offer for internet and television"><span class="launch">View on Weborama ↗</span></span>
+ <span class="caption"><span>Ziggo<small>Page takeover</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Weborama<span aria-hidden="true"> / </span>APTO</span></a></article><article id="p02" data-category="HTML5" data-search="Display collection 19 creative variations HTML5 · ANIMATION  160x600 · Golfer 300x250 · breeze 300x250 · coke 300x250 · dog 300x250 · donuts 300x250 · duracell 300x250 · gamestop 300x250 · hello-fresh 300x250 · lids 300x250 · netapp 300x250 · passat 300x250 · petsmart 300x250 · rum 300x250 · scion 300x250 · toyota 300x600 · addwash 320x320 · postnord 320x460 · nike 980x500 · urb-it">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p02" aria-label="Preview Display collection — 19 creative variations">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/misc.jpg" alt="Display collection — 19 creative variations"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>Display collection<small>19 creative variations</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>19 examples</span></button>
+ <section class="inline-case" hidden id="case-p02" aria-labelledby="title-p02">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p02">Display collection<br><span>19 creative variations</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="160x600" value="display/html5-ads/misc/160x600_Golfer/index.html">160 × 600 · Golfer</option><option data-size="300x250" value="display/html5-ads/misc/300x250_breeze/index.html">300 × 250 · breeze</option><option data-size="300x250" value="display/html5-ads/misc/300x250_coke/index.html">300 × 250 · coke</option><option data-size="300x250" value="display/html5-ads/misc/300x250_dog/index.html">300 × 250 · dog</option><option data-size="300x250" value="display/html5-ads/misc/300x250_donuts/index.html">300 × 250 · donuts</option><option data-size="300x250" value="display/html5-ads/misc/300x250_duracell/index.html">300 × 250 · duracell</option><option data-size="300x250" value="display/html5-ads/misc/300x250_gamestop/index.html">300 × 250 · gamestop</option><option data-size="300x250" value="display/html5-ads/misc/300x250_hello-fresh/index.html">300 × 250 · hello-fresh</option><option data-size="300x250" value="display/html5-ads/misc/300x250_lids/index.html">300 × 250 · lids</option><option data-size="300x250" value="display/html5-ads/misc/300x250_netapp/index.html">300 × 250 · netapp</option><option data-size="300x250" value="display/html5-ads/misc/300x250_passat/index.html">300 × 250 · passat</option><option data-size="300x250" value="display/html5-ads/misc/300x250_petsmart/index.html">300 × 250 · petsmart</option><option data-size="300x250" value="display/html5-ads/misc/300x250_rum/index.html">300 × 250 · rum</option><option data-size="300x250" value="display/html5-ads/misc/300x250_scion/index.html">300 × 250 · scion</option><option data-size="300x250" value="display/html5-ads/misc/300x250_toyota/index.html">300 × 250 · toyota</option><option data-size="300x600" value="display/html5-ads/misc/300x600_addwash/index.html">300 × 600 · addwash</option><option data-size="320x320" value="display/html5-ads/misc/320x320_postnord/index.html">320 × 320 · postnord</option><option data-size="320x460" value="display/html5-ads/misc/320x460_nike/index.html">320 × 460 · nike</option><option data-size="980x500" value="display/html5-ads/misc/980x500_urb-it/index.html">980 × 500 · urb-it</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/misc/">Replay ↻</button>
+ </div>
+ <p>Use the format picker to compare 19 builds. Most share the same 300 × 250 canvas, which makes it easy to compare the pacing of a product reveal with a copy-led execution.</p>
+ <div class="specs">19 examples<br>160 × 600 · 300 × 250 · 300 × 600 · 320 × 320 · 320 × 460 · 980 × 500</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/misc/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p03" data-category="HTML5" data-search="Captain Morgan Display campaign HTML5 · ANIMATION  300x250 300x600 320x480">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p03" aria-label="Preview Captain Morgan — Display campaign">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/morgan.jpg" alt="Captain Morgan — Display campaign"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>Captain Morgan<small>Display campaign</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>3 formats</span></button>
+ <section class="inline-case" hidden id="case-p03" aria-labelledby="title-p03">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p03">Captain Morgan<br><span>Display campaign</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="300x250" value="display/html5-ads/captain-morgan/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/captain-morgan/300x600/index.html">300 × 600</option><option data-size="320x480" value="display/html5-ads/captain-morgan/320x480/index.html">320 × 480</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/captain-morgan/">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">3 formats<br>300 × 250 · 300 × 600 · 320 × 480</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/captain-morgan/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p05" data-category="Motion" data-search="CCV Pedal Tell Video Motion ">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p05" aria-label="Watch CCV — Pedal Tell">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/CCV_Pedal_Tell.jpg" alt="CCV — Pedal Tell"><span class="launch">Watch ↗</span></span>
+ <span class="caption"><span>CCV<small>Pedal Tell</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Motion<span aria-hidden="true"> / </span>YouTube</span></button>
+ <section class="inline-case" hidden id="case-p05" aria-labelledby="title-p05">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer" data-motion="portrait"></div><div class="preview-info">
+ <a class="watch-youtube" href="https://www.youtube.com/watch?v=zhRq3Jrn_1Y" aria-label="Watch CCV — Pedal Tell on YouTube">Watch on YouTube ↗</a>
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">Video Motion</div><h3 tabindex="-1" id="title-p05">CCV<br><span>Pedal Tell</span></h3>
+ 
+ <div class="format-bar">
+ <button class="pill start" data-src="https://www.youtube-nocookie.com/embed/zhRq3Jrn_1Y?playsinline=1">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">YouTube</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://youtube.com/shorts/zhRq3Jrn_1Y" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p06" data-category="Motion" data-search="MediaMarkt App install Video Motion ">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p06" aria-label="Watch MediaMarkt — App install">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/MM_AppInstall.jpg" alt="MediaMarkt — App install"><span class="launch">Watch ↗</span></span>
+ <span class="caption"><span>MediaMarkt<small>App install</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Motion<span aria-hidden="true"> / </span>YouTube</span></button>
+ <section class="inline-case" hidden id="case-p06" aria-labelledby="title-p06">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer" data-motion="landscape"></div><div class="preview-info">
+ <a class="watch-youtube" href="https://www.youtube.com/watch?v=DzKos6OVM7c" aria-label="Watch MediaMarkt — App install on YouTube">Watch on YouTube ↗</a>
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">Video Motion</div><h3 tabindex="-1" id="title-p06">MediaMarkt<br><span>App install</span></h3>
+ 
+ <div class="format-bar">
+ <button class="pill start" data-src="https://www.youtube-nocookie.com/embed/DzKos6OVM7c?playsinline=1">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">YouTube</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://youtu.be/DzKos6OVM7c" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p07" data-category="HTML5" data-search="Edrington Display campaign HTML5 · ANIMATION  300x250 300x600 336x280 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p07" aria-label="Preview Edrington — Display campaign">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/Edrington.jpg" alt="Edrington — Display campaign"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>Edrington<small>Display campaign</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>4 formats</span></button>
+ <section class="inline-case" hidden id="case-p07" aria-labelledby="title-p07">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p07">Edrington<br><span>Display campaign</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="300x250" value="display/html5-ads/Edrington/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/Edrington/300x600/index.html">300 × 600</option><option data-size="336x280" value="display/html5-ads/Edrington/336x280/index.html">336 × 280</option><option data-size="970x250" value="display/html5-ads/Edrington/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/Edrington/index.html">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">4 formats<br>300 × 250 · 300 × 600 · 336 × 280 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/Edrington/index.html" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p08" data-category="HTML5" data-search="DPG Media GasPedaal HTML5 · ANIMATION  120x600 160x600 300x250 300x600 320x240 728x90 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p08" aria-label="Preview DPG Media — GasPedaal">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/gaspedaal.jpg" alt="DPG Media — GasPedaal"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>DPG Media<small>GasPedaal</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>7 formats</span></button>
+ <section class="inline-case" hidden id="case-p08" aria-labelledby="title-p08">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p08">DPG Media<br><span>GasPedaal</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="120x600" value="display/html5-ads/dpg-gaspedaal/120x600/index.html">120 × 600</option><option data-size="160x600" value="display/html5-ads/dpg-gaspedaal/160x600/index.html">160 × 600</option><option data-size="300x250" value="display/html5-ads/dpg-gaspedaal/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/dpg-gaspedaal/300x600/index.html">300 × 600</option><option data-size="320x240" value="display/html5-ads/dpg-gaspedaal/320x240/index.html">320 × 240</option><option data-size="728x90" value="display/html5-ads/dpg-gaspedaal/728x90/index.html">728 × 90</option><option data-size="970x250" value="display/html5-ads/dpg-gaspedaal/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/dpg-gaspedaal/index.html">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">7 formats<br>120 × 600 · 160 × 600 · 300 × 250 · 300 × 600 · 320 × 240 · 728 × 90 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/dpg-gaspedaal/index.html" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p09" data-category="HTML5" data-search="CCV Services HTML5 · ANIMATION  160x600 300x250 300x600 336x280 728x90 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p09" aria-label="Preview CCV — Services">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/CCV_App.jpg" alt="CCV — Services"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>CCV<small>Services</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>6 formats</span></button>
+ <section class="inline-case" hidden id="case-p09" aria-labelledby="title-p09">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p09">CCV<br><span>Services</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="160x600" value="display/html5-ads/CCV_Services/160x600/index.html">160 × 600</option><option data-size="300x250" value="display/html5-ads/CCV_Services/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/CCV_Services/300x600/index.html">300 × 600</option><option data-size="336x280" value="display/html5-ads/CCV_Services/336x280/index.html">336 × 280</option><option data-size="728x90" value="display/html5-ads/CCV_Services/728x90/index.html">728 × 90</option><option data-size="970x250" value="display/html5-ads/CCV_Services/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/CCV_Services/index.html">Replay ↻</button>
+ </div>
+ <p>I animated the Dutch payment terminal offer across six sizes. In the 300 × 250 version, the moving sign introduces the offer before the second shot brings in the yellow benefit marker. Compare it with the 728 × 90 layout.</p>
+ <div class="specs">6 formats<br>160 × 600 · 300 × 250 · 300 × 600 · 336 × 280 · 728 × 90 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/CCV_Services/index.html" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p10" data-category="Motion" data-search="MediaMarkt Washing machines Video Motion ">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p10" aria-label="Watch MediaMarkt — Washing machines">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/mm_washmachine.jpg" alt="MediaMarkt — Washing machines"><span class="launch">Watch ↗</span></span>
+ <span class="caption"><span>MediaMarkt<small>Washing machines</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Motion<span aria-hidden="true"> / </span>YouTube</span></button>
+ <section class="inline-case" hidden id="case-p10" aria-labelledby="title-p10">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer" data-motion="portrait"></div><div class="preview-info">
+ <a class="watch-youtube" href="https://www.youtube.com/watch?v=h7hamM9xZVA" aria-label="Watch MediaMarkt — Washing machines on YouTube">Watch on YouTube ↗</a>
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">Video Motion</div><h3 tabindex="-1" id="title-p10">MediaMarkt<br><span>Washing machines</span></h3>
+ 
+ <div class="format-bar">
+ <button class="pill start" data-src="https://www.youtube-nocookie.com/embed/h7hamM9xZVA?playsinline=1">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">YouTube</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://youtube.com/shorts/h7hamM9xZVA" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p11" data-category="Motion" data-search="Perrigo Social motion Video Motion ">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p11" aria-label="Watch Perrigo — Social motion">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/Perrigo.jpg" alt="Perrigo — Social motion"><span class="launch">Watch ↗</span></span>
+ <span class="caption"><span>Perrigo<small>Social motion</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Motion<span aria-hidden="true"> / </span>YouTube</span></button>
+ <section class="inline-case" hidden id="case-p11" aria-labelledby="title-p11">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer" data-motion="landscape"></div><div class="preview-info">
+ <a class="watch-youtube" href="https://www.youtube.com/watch?v=1yek8jLJ8sc" aria-label="Watch Perrigo — Social motion on YouTube">Watch on YouTube ↗</a>
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">Video Motion</div><h3 tabindex="-1" id="title-p11">Perrigo<br><span>Social motion</span></h3>
+ 
+ <div class="format-bar">
+ <button class="pill start" data-src="https://www.youtube-nocookie.com/embed/1yek8jLJ8sc?playsinline=1">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">YouTube</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://youtu.be/1yek8jLJ8sc" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p12" data-category="Motion" data-search="HN SIM only Video Motion ">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p12" aria-label="Watch HN — SIM only">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/HN-Simonly-MO.jpg" alt="HN — SIM only"><span class="launch">Watch ↗</span></span>
+ <span class="caption"><span>HN<small>SIM only</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Motion<span aria-hidden="true"> / </span>YouTube</span></button>
+ <section class="inline-case" hidden id="case-p12" aria-labelledby="title-p12">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer" data-motion="landscape"></div><div class="preview-info">
+ <a class="watch-youtube" href="https://www.youtube.com/watch?v=69n2d7hNSAg" aria-label="Watch HN — SIM only on YouTube">Watch on YouTube ↗</a>
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">Video Motion</div><h3 tabindex="-1" id="title-p12">HN<br><span>SIM only</span></h3>
+ 
+ <div class="format-bar">
+ <button class="pill start" data-src="https://www.youtube-nocookie.com/embed/69n2d7hNSAg?playsinline=1">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">YouTube</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://youtu.be/69n2d7hNSAg" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p13" data-category="Motion" data-search="Allianz Bolt in motion Video Motion ">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p13" aria-label="Watch Allianz — Bolt in motion">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/Allianz_Bolt_01.jpg" alt="Allianz — Bolt in motion"><span class="launch">Watch ↗</span></span>
+ <span class="caption"><span>Allianz<small>Bolt in motion</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Motion<span aria-hidden="true"> / </span>YouTube</span></button>
+ <section class="inline-case" hidden id="case-p13" aria-labelledby="title-p13">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer" data-motion="landscape"></div><div class="preview-info">
+ <a class="watch-youtube" href="https://www.youtube.com/watch?v=U9BbGJpfyys" aria-label="Watch Allianz — Bolt in motion on YouTube">Watch on YouTube ↗</a>
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">Video Motion</div><h3 tabindex="-1" id="title-p13">Allianz<br><span>Bolt in motion</span></h3>
+ 
+ <div class="format-bar">
+ <button class="pill start" data-src="https://www.youtube-nocookie.com/embed/U9BbGJpfyys?playsinline=1">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">YouTube</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://youtu.be/U9BbGJpfyys" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p14" data-category="Motion" data-search="HEMA Slayma Video Motion ">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p14" aria-label="Watch HEMA — Slayma">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/HEMA-Slayma.jpg" alt="HEMA — Slayma"><span class="launch">Watch ↗</span></span>
+ <span class="caption"><span>HEMA<small>Slayma</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Motion<span aria-hidden="true"> / </span>YouTube</span></button>
+ <section class="inline-case" hidden id="case-p14" aria-labelledby="title-p14">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer" data-motion="landscape"></div><div class="preview-info">
+ <a class="watch-youtube" href="https://www.youtube.com/watch?v=jmHwQwzwIlg" aria-label="Watch HEMA — Slayma on YouTube">Watch on YouTube ↗</a>
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">Video Motion</div><h3 tabindex="-1" id="title-p14">HEMA<br><span>Slayma</span></h3>
+ 
+ <div class="format-bar">
+ <button class="pill start" data-src="https://www.youtube-nocookie.com/embed/jmHwQwzwIlg?playsinline=1">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">YouTube</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://youtu.be/jmHwQwzwIlg" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p16" data-category="Weborama" data-search="KFC Page takeover Weborama APTO ">
+<a class="card" href="https://previewer.weborama.nl/preview/lBW6" target="_blank" rel="noopener noreferrer" aria-label="View KFC — Page takeover on Weborama (opens in a new tab)"> <span class="art"><img loading="lazy" decoding="async" src="assets/images/kfc_hpto.jpg" alt="KFC — Page takeover"><span class="launch">View on Weborama ↗</span></span>
+ <span class="caption"><span>KFC<small>Page takeover</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Weborama<span aria-hidden="true"> / </span>APTO</span></a></article><article id="p17" data-category="Weborama" data-search="Allianz Page takeover Weborama APTO ">
+<a class="card" href="https://previewer.weborama.nl/preview/gwW6" target="_blank" rel="noopener noreferrer" aria-label="View Allianz — Page takeover on Weborama (opens in a new tab)"> <span class="art"><img loading="lazy" decoding="async" src="assets/images/allianz_hpto.jpg" alt="Allianz — Page takeover"><span class="launch">View on Weborama ↗</span></span>
+ <span class="caption"><span>Allianz<small>Page takeover</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Weborama<span aria-hidden="true"> / </span>APTO</span></a></article><article id="p18" data-category="Weborama" data-search="MediaMarkt Black Friday Weborama APTO ">
+<a class="card" href="https://previewer.weborama.nl/preview/p0v1" target="_blank" rel="noopener noreferrer" aria-label="View MediaMarkt — Black Friday on Weborama (opens in a new tab)"> <span class="art"><img loading="lazy" decoding="async" src="assets/images/mmbf_hpto.jpg" alt="MediaMarkt — Black Friday"><span class="launch">View on Weborama ↗</span></span>
+ <span class="caption"><span>MediaMarkt<small>Black Friday</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Weborama<span aria-hidden="true"> / </span>APTO</span></a></article><article id="p19" data-category="Weborama" data-search="OHRA Page takeover Weborama APTO ">
+<a class="card" href="https://previewer.weborama.nl/preview/7gqA" target="_blank" rel="noopener noreferrer" aria-label="View OHRA — Page takeover on Weborama (opens in a new tab)"> <span class="art"><img loading="lazy" decoding="async" src="assets/images/ohra_hpto.jpg" alt="OHRA — Page takeover"><span class="launch">View on Weborama ↗</span></span>
+ <span class="caption"><span>OHRA<small>Page takeover</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Weborama<span aria-hidden="true"> / </span>APTO</span></a></article><article id="p20" data-category="HTML5" data-search="HEMA Foto HTML5 · ANIMATION  160x600 300x250 300x600 320x240 336x280 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p20" aria-label="Preview HEMA — Foto">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/Hema_Foto.jpg" alt="HEMA — Foto"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>HEMA<small>Foto</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>6 formats</span></button>
+ <section class="inline-case" hidden id="case-p20" aria-labelledby="title-p20">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p20">HEMA<br><span>Foto</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="160x600" value="display/html5-ads/Hema_Foto/160x600/index.html">160 × 600</option><option data-size="300x250" value="display/html5-ads/Hema_Foto/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/Hema_Foto/300x600/index.html">300 × 600</option><option data-size="320x240" value="display/html5-ads/Hema_Foto/320x240/index.html">320 × 240</option><option data-size="336x280" value="display/html5-ads/Hema_Foto/336x280/index.html">336 × 280</option><option data-size="970x250" value="display/html5-ads/Hema_Foto/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/Hema_Foto/index.html">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">6 formats<br>160 × 600 · 300 × 250 · 300 × 600 · 320 × 240 · 336 × 280 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/Hema_Foto/index.html" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p21" data-category="Motion" data-search="CCV Always On Video Motion ">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p21" aria-label="Watch CCV — Always On">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/CCV_AlwaysOn.jpg" alt="CCV — Always On"><span class="launch">Watch ↗</span></span>
+ <span class="caption"><span>CCV<small>Always On</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Motion<span aria-hidden="true"> / </span>YouTube</span></button>
+ <section class="inline-case" hidden id="case-p21" aria-labelledby="title-p21">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer" data-motion="landscape"></div><div class="preview-info">
+ <a class="watch-youtube" href="https://www.youtube.com/watch?v=xcVLl4f8nuc" aria-label="Watch CCV — Always On on YouTube">Watch on YouTube ↗</a>
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">Video Motion</div><h3 tabindex="-1" id="title-p21">CCV<br><span>Always On</span></h3>
+ 
+ <div class="format-bar">
+ <button class="pill start" data-src="https://www.youtube-nocookie.com/embed/xcVLl4f8nuc?playsinline=1">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">YouTube</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://www.youtube.com/watch?v=xcVLl4f8nuc" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p22" data-category="Motion" data-search="MediaMarkt Mois Magique Video Motion ">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p22" aria-label="Watch MediaMarkt — Mois Magique">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/mm_mois_magique.jpg" alt="MediaMarkt — Mois Magique"><span class="launch">Watch ↗</span></span>
+ <span class="caption"><span>MediaMarkt<small>Mois Magique</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Motion<span aria-hidden="true"> / </span>YouTube</span></button>
+ <section class="inline-case" hidden id="case-p22" aria-labelledby="title-p22">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer" data-motion="portrait"></div><div class="preview-info">
+ <a class="watch-youtube" href="https://www.youtube.com/watch?v=4lr9T4O4Xrs" aria-label="Watch MediaMarkt — Mois Magique on YouTube">Watch on YouTube ↗</a>
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">Video Motion</div><h3 tabindex="-1" id="title-p22">MediaMarkt<br><span>Mois Magique</span></h3>
+ 
+ <div class="format-bar">
+ <button class="pill start" data-src="https://www.youtube-nocookie.com/embed/4lr9T4O4Xrs?playsinline=1">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">YouTube</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://www.youtube.com/shorts/4lr9T4O4Xrs" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p23" data-category="Motion" data-search="Baby Basics Brand intro Video Motion ">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p23" aria-label="Watch Baby Basics — Brand intro">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/bb_intro.jpg" alt="Baby Basics — Brand intro"><span class="launch">Watch ↗</span></span>
+ <span class="caption"><span>Baby Basics<small>Brand intro</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Motion<span aria-hidden="true"> / </span>YouTube</span></button>
+ <section class="inline-case" hidden id="case-p23" aria-labelledby="title-p23">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer" data-motion="landscape"></div><div class="preview-info">
+ <a class="watch-youtube" href="https://www.youtube.com/watch?v=47izqm0w5_M" aria-label="Watch Baby Basics — Brand intro on YouTube">Watch on YouTube ↗</a>
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">Video Motion</div><h3 tabindex="-1" id="title-p23">Baby Basics<br><span>Brand intro</span></h3>
+ 
+ <div class="format-bar">
+ <button class="pill start" data-src="https://www.youtube-nocookie.com/embed/47izqm0w5_M?playsinline=1">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">YouTube</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://www.youtube.com/watch?v=47izqm0w5_M" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p24" data-category="HTML5" data-search="Allianz Power HTML5 · ANIMATION  300x250 300x600 336x250 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p24" aria-label="Preview Allianz — Power">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/allianz_power.jpg" alt="Allianz — Power"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>Allianz<small>Power</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>4 formats</span></button>
+ <section class="inline-case" hidden id="case-p24" aria-labelledby="title-p24">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p24">Allianz<br><span>Power</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="300x250" value="display/html5-ads/Allianz_Power/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/Allianz_Power/300x600/index.html">300 × 600</option><option data-size="336x250" value="display/html5-ads/Allianz_Power/336x250/index.html">336 × 250</option><option data-size="970x250" value="display/html5-ads/Allianz_Power/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/Allianz_Power/">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">4 formats<br>300 × 250 · 300 × 600 · 336 × 250 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/Allianz_Power/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p25" data-category="HTML5" data-search="Allianz Ball HTML5 · ANIMATION  300x250 300x600 336x250 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p25" aria-label="Preview Allianz — Ball">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/allianz_ball.jpg" alt="Allianz — Ball"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>Allianz<small>Ball</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>4 formats</span></button>
+ <section class="inline-case" hidden id="case-p25" aria-labelledby="title-p25">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p25">Allianz<br><span>Ball</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="300x250" value="display/html5-ads/Allianz_ball/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/Allianz_ball/300x600/index.html">300 × 600</option><option data-size="336x250" value="display/html5-ads/Allianz_ball/336x250/index.html">336 × 250</option><option data-size="970x250" value="display/html5-ads/Allianz_ball/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/Allianz_ball/">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">4 formats<br>300 × 250 · 300 × 600 · 336 × 250 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/Allianz_ball/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p26" data-category="HTML5" data-search="Allianz Lamp HTML5 · ANIMATION  300x250 300x600 336x250 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p26" aria-label="Preview Allianz — Lamp">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/allianz_lamp.jpg" alt="Allianz — Lamp"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>Allianz<small>Lamp</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>4 formats</span></button>
+ <section class="inline-case" hidden id="case-p26" aria-labelledby="title-p26">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p26">Allianz<br><span>Lamp</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="300x250" value="display/html5-ads/Allianz_Lamp/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/Allianz_Lamp/300x600/index.html">300 × 600</option><option data-size="336x250" value="display/html5-ads/Allianz_Lamp/336x250/index.html">336 × 250</option><option data-size="970x250" value="display/html5-ads/Allianz_Lamp/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/Allianz_Lamp/">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">4 formats<br>300 × 250 · 300 × 600 · 336 × 250 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/Allianz_Lamp/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p27" data-category="HTML5" data-search="Allianz Crowbar HTML5 · ANIMATION  300x250 300x600 336x280 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p27" aria-label="Preview Allianz — Crowbar">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/allianz_crowbar.jpg" alt="Allianz — Crowbar"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>Allianz<small>Crowbar</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>4 formats</span></button>
+ <section class="inline-case" hidden id="case-p27" aria-labelledby="title-p27">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p27">Allianz<br><span>Crowbar</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="300x250" value="display/html5-ads/Allianz_crowbar/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/Allianz_crowbar/300x600/index.html">300 × 600</option><option data-size="336x280" value="display/html5-ads/Allianz_crowbar/336x280/index.html">336 × 280</option><option data-size="970x250" value="display/html5-ads/Allianz_crowbar/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/Allianz_crowbar/">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">4 formats<br>300 × 250 · 300 × 600 · 336 × 280 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/Allianz_crowbar/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p28" data-category="DCO" data-search="DPG Media Fluister DCO · HTML5 · ANIMATION Pexi 1080x1350 1080x1920 300x600 320x400 720x405 720x480 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p28" aria-label="Preview DPG Media — Fluister">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/fluister.jpg" alt="DPG Media — Fluister"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>DPG Media<small>Fluister</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">DCO<span aria-hidden="true"> / </span>Pexi</span></button>
+ <section class="inline-case" hidden id="case-p28" aria-labelledby="title-p28">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">DCO · HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p28">DPG Media<br><span>Fluister</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="1080x1350" value="display/html5-ads/vtp_fluister/sizes/1080x1350/index.html">1080 × 1350</option><option data-size="1080x1920" value="display/html5-ads/vtp_fluister/sizes/1080x1920/index.html">1080 × 1920</option><option data-size="300x600" value="display/html5-ads/vtp_fluister/sizes/300x600/index.html">300 × 600</option><option data-size="320x400" value="display/html5-ads/vtp_fluister/sizes/320x400/index.html">320 × 400</option><option data-size="720x405" value="display/html5-ads/vtp_fluister/sizes/720x405/index.html">720 × 405</option><option data-size="720x480" value="display/html5-ads/vtp_fluister/sizes/720x480/index.html">720 × 480</option><option data-size="970x250" value="display/html5-ads/vtp_fluister/sizes/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/vtp_fluister/">Replay ↻</button>
+ <button class="feed">Explore feed</button></div>
+ <p>This DPG Media campaign uses a publisher preset to change the branding within the same layout. The seven placements range from portrait display to vertical social video dimensions.</p>
+ <div class="specs">Pexi<br>1080 × 1350 · 1080 × 1920 · 300 × 600 · 320 × 400 · 720 × 405 · 720 × 480 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/vtp_fluister/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p29" data-category="DCO" data-search="DPG Media Puzzelfit DCO · HTML5 · ANIMATION Pexi 1080x1350 1080x1920 300x600 320x400 720x405 720x480 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p29" aria-label="Preview DPG Media — Puzzelfit">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/puzzelfit.jpg" alt="DPG Media — Puzzelfit"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>DPG Media<small>Puzzelfit</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">DCO<span aria-hidden="true"> / </span>Pexi</span></button>
+ <section class="inline-case" hidden id="case-p29" aria-labelledby="title-p29">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">DCO · HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p29">DPG Media<br><span>Puzzelfit</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="1080x1350" value="display/html5-ads/dpg_puzzelfit/sizes/1080x1350/index.html">1080 × 1350</option><option data-size="1080x1920" value="display/html5-ads/dpg_puzzelfit/sizes/1080x1920/index.html">1080 × 1920</option><option data-size="300x600" value="display/html5-ads/dpg_puzzelfit/sizes/300x600/index.html">300 × 600</option><option data-size="320x400" value="display/html5-ads/dpg_puzzelfit/sizes/320x400/index.html">320 × 400</option><option data-size="720x405" value="display/html5-ads/dpg_puzzelfit/sizes/720x405/index.html">720 × 405</option><option data-size="720x480" value="display/html5-ads/dpg_puzzelfit/sizes/720x480/index.html">720 × 480</option><option data-size="970x250" value="display/html5-ads/dpg_puzzelfit/sizes/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/dpg_puzzelfit/">Replay ↻</button>
+ <button class="feed">Explore feed</button></div>
+ <p>I built the Puzzelfit layouts around a shared feed. A publisher change has to update the masthead, imagery and type together. Open the feed controls and compare the AD and de Morgen presets.</p>
+ <div class="specs">Pexi<br>1080 × 1350 · 1080 × 1920 · 300 × 600 · 320 × 400 · 720 × 405 · 720 × 480 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/dpg_puzzelfit/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p30" data-category="DCO" data-search="MediaMarkt Smartphones DCO · HTML5 · ANIMATION Pexi 120x600 160x600 300x250 300x600 320x100 320x240 336x280 728x90 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p30" aria-label="Preview MediaMarkt — Smartphones">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/mm_smartphone.jpg" alt="MediaMarkt — Smartphones"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>MediaMarkt<small>Smartphones</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">DCO<span aria-hidden="true"> / </span>Pexi</span></button>
+ <section class="inline-case" hidden id="case-p30" aria-labelledby="title-p30">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">DCO · HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p30">MediaMarkt<br><span>Smartphones</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="120x600" value="display/html5-ads/mediamarkt-smartphone/sizes/120x600/index.html">120 × 600</option><option data-size="160x600" value="display/html5-ads/mediamarkt-smartphone/sizes/160x600/index.html">160 × 600</option><option data-size="300x250" value="display/html5-ads/mediamarkt-smartphone/sizes/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/mediamarkt-smartphone/sizes/300x600/index.html">300 × 600</option><option data-size="320x100" value="display/html5-ads/mediamarkt-smartphone/sizes/320x100/index.html">320 × 100</option><option data-size="320x240" value="display/html5-ads/mediamarkt-smartphone/sizes/320x240/index.html">320 × 240</option><option data-size="336x280" value="display/html5-ads/mediamarkt-smartphone/sizes/336x280/index.html">336 × 280</option><option data-size="728x90" value="display/html5-ads/mediamarkt-smartphone/sizes/728x90/index.html">728 × 90</option><option data-size="970x250" value="display/html5-ads/mediamarkt-smartphone/sizes/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/mediamarkt-smartphone/">Replay ↻</button>
+ <button class="feed">Explore feed</button></div>
+ <p>I built nine sizes for the smartphone campaign. The feed separates the article title, copy and imagery so the product can change without rebuilding the animation. Compare the 320 × 100 strip with the 300 × 600 version.</p>
+ <div class="specs">Pexi<br>120 × 600 · 160 × 600 · 300 × 250 · 300 × 600 · 320 × 100 · 320 × 240 · 336 × 280 · 728 × 90 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/mediamarkt-smartphone/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p31" data-category="DCO" data-search="Univé Car insurance DCO · HTML5 · ANIMATION Google Studio 120x600 160x600 300x250 300x600 320x240 320x400 320x480 336x280 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p31" aria-label="Preview Univé — Car insurance">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/univedco.jpg" alt="Univé — Car insurance"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>Univé<small>Car insurance</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">DCO<span aria-hidden="true"> / </span>Google Studio</span></button>
+ <section class="inline-case" hidden id="case-p31" aria-labelledby="title-p31">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">DCO · HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p31">Univé<br><span>Car insurance</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="120x600" value="display/html5-ads/unive_auto/sizes/120x600/index.html">120 × 600</option><option data-size="160x600" value="display/html5-ads/unive_auto/sizes/160x600/index.html">160 × 600</option><option data-size="300x250" value="display/html5-ads/unive_auto/sizes/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/unive_auto/sizes/300x600/index.html">300 × 600</option><option data-size="320x240" value="display/html5-ads/unive_auto/sizes/320x240/index.html">320 × 240</option><option data-size="320x400" value="display/html5-ads/unive_auto/sizes/320x400/index.html">320 × 400</option><option data-size="320x480" value="display/html5-ads/unive_auto/sizes/320x480/index.html">320 × 480</option><option data-size="336x280" value="display/html5-ads/unive_auto/sizes/336x280/index.html">336 × 280</option><option data-size="970x250" value="display/html5-ads/unive_auto/sizes/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/unive_auto/">Replay ↻</button>
+ <button class="feed">Explore feed</button></div>
+ <p>I connected the copy and timing controls for nine insurance ad formats. The template lets a producer change when the second message replaces the first and when the call to action appears.</p>
+ <div class="specs">Google Studio<br>120 × 600 · 160 × 600 · 300 × 250 · 300 × 600 · 320 × 240 · 320 × 400 · 320 × 480 · 336 × 280 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/unive_auto/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p32" data-category="DCO" data-search="DPG Media Puzzels DCO · HTML5 · ANIMATION Pexi 1080x1080 1080x1920 300x250 300x600 320x240 728x90 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p32" aria-label="Preview DPG Media — Puzzels">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/puzzels.jpg" alt="DPG Media — Puzzels"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>DPG Media<small>Puzzels</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">DCO<span aria-hidden="true"> / </span>Pexi</span></button>
+ <section class="inline-case" hidden id="case-p32" aria-labelledby="title-p32">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">DCO · HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p32">DPG Media<br><span>Puzzels</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="1080x1080" value="display/html5-ads/dpg_puzzels/sizes/1080x1080/index.html">1080 × 1080</option><option data-size="1080x1920" value="display/html5-ads/dpg_puzzels/sizes/1080x1920/index.html">1080 × 1920</option><option data-size="300x250" value="display/html5-ads/dpg_puzzels/sizes/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/dpg_puzzels/sizes/300x600/index.html">300 × 600</option><option data-size="320x240" value="display/html5-ads/dpg_puzzels/sizes/320x240/index.html">320 × 240</option><option data-size="728x90" value="display/html5-ads/dpg_puzzels/sizes/728x90/index.html">728 × 90</option><option data-size="970x250" value="display/html5-ads/dpg_puzzels/sizes/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/dpg_puzzels/">Replay ↻</button>
+ <button class="feed">Explore feed</button></div>
+ <p>A puzzle subscription needed to work as both a narrow leaderboard and a full-height story. I adapted the typography and image placement across seven formats while keeping the publisher configurable.</p>
+ <div class="specs">Pexi<br>1080 × 1080 · 1080 × 1920 · 300 × 250 · 300 × 600 · 320 × 240 · 728 × 90 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/dpg_puzzels/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p33" data-category="HTML5" data-search="NobleOak Display campaign HTML5 · ANIMATION  160x600 · v1 300x250 · v1 300x50 · v1 300x600 · v1 320x50 · v1 728x90 · v1">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p33" aria-label="Preview NobleOak — Display campaign">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/na.jpg" alt="NobleOak — Display campaign"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>NobleOak<small>Display campaign</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>6 formats</span></button>
+ <section class="inline-case" hidden id="case-p33" aria-labelledby="title-p33">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p33">NobleOak<br><span>Display campaign</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="160x600" value="display/html5-ads/NobleOak/160x600_v1/index.html">160 × 600 · v1</option><option data-size="300x250" value="display/html5-ads/NobleOak/300x250_v1/index.html">300 × 250 · v1</option><option data-size="300x50" value="display/html5-ads/NobleOak/300x50_v1/index.html">300 × 50 · v1</option><option data-size="300x600" value="display/html5-ads/NobleOak/300x600_v1/index.html">300 × 600 · v1</option><option data-size="320x50" value="display/html5-ads/NobleOak/320x50_v1/index.html">320 × 50 · v1</option><option data-size="728x90" value="display/html5-ads/NobleOak/728x90_v1/index.html">728 × 90 · v1</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/NobleOak/">Replay ↻</button>
+ </div>
+ <p>I adapted the animation for six placements, including two mobile strips only 50 pixels high. Compare the order of the message and call to action in the 300 × 50 and 300 × 600 builds.</p>
+ <div class="specs">6 formats<br>160 × 600 · 300 × 250 · 300 × 50 · 300 × 600 · 320 × 50 · 728 × 90</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/NobleOak/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p34" data-category="HTML5" data-search="Hubo Display campaign HTML5 · ANIMATION  1200x1200 160x600 300x250 300x600 320x240 336x280">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p34" aria-label="Preview Hubo — Display campaign">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/hubo.jpg" alt="Hubo — Display campaign"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>Hubo<small>Display campaign</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>6 formats</span></button>
+ <section class="inline-case" hidden id="case-p34" aria-labelledby="title-p34">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p34">Hubo<br><span>Display campaign</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="1200x1200" value="display/html5-ads/hubo/1200x1200/index.html">1200 × 1200</option><option data-size="160x600" value="display/html5-ads/hubo/160x600/index.html">160 × 600</option><option data-size="300x250" value="display/html5-ads/hubo/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/hubo/300x600/index.html">300 × 600</option><option data-size="320x240" value="display/html5-ads/hubo/320x240/index.html">320 × 240</option><option data-size="336x280" value="display/html5-ads/hubo/336x280/index.html">336 × 280</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/hubo/">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">6 formats<br>1200 × 1200 · 160 × 600 · 300 × 250 · 300 × 600 · 320 × 240 · 336 × 280</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/hubo/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p35" data-category="HTML5" data-search="HEMA Display campaign HTML5 · ANIMATION  160x600 300x250 300x600 728x90 970x250">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p35" aria-label="Preview HEMA — Display campaign">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/hema1.jpg" alt="HEMA — Display campaign"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>HEMA<small>Display campaign</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>5 formats</span></button>
+ <section class="inline-case" hidden id="case-p35" aria-labelledby="title-p35">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p35">HEMA<br><span>Display campaign</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="160x600" value="display/html5-ads/Hema_02/160x600/index.html">160 × 600</option><option data-size="300x250" value="display/html5-ads/Hema_02/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/Hema_02/300x600/index.html">300 × 600</option><option data-size="728x90" value="display/html5-ads/Hema_02/728x90/index.html">728 × 90</option><option data-size="970x250" value="display/html5-ads/Hema_02/970x250/index.html">970 × 250</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/Hema_02/">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">5 formats<br>160 × 600 · 300 × 250 · 300 × 600 · 728 × 90 · 970 × 250</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/Hema_02/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p36" data-category="HTML5" data-search="Homann Display campaign HTML5 · ANIMATION  160x600 300x250 300x600 320x480">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p36" aria-label="Preview Homann — Display campaign">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/homann.jpg" alt="Homann — Display campaign"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>Homann<small>Display campaign</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>4 formats</span></button>
+ <section class="inline-case" hidden id="case-p36" aria-labelledby="title-p36">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p36">Homann<br><span>Display campaign</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="160x600" value="display/html5-ads/Homan/160x600/index.html">160 × 600</option><option data-size="300x250" value="display/html5-ads/Homan/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/Homan/300x600/index.html">300 × 600</option><option data-size="320x480" value="display/html5-ads/Homan/320x480/index.html">320 × 480</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/Homan/">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">4 formats<br>160 × 600 · 300 × 250 · 300 × 600 · 320 × 480</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/Homan/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p37" data-category="HTML5" data-search="KFC Display campaign HTML5 · ANIMATION  300x250 300x600">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p37" aria-label="Preview KFC — Display campaign">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/kfc.jpg" alt="KFC — Display campaign"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>KFC<small>Display campaign</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>2 formats</span></button>
+ <section class="inline-case" hidden id="case-p37" aria-labelledby="title-p37">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p37">KFC<br><span>Display campaign</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="300x250" value="display/html5-ads/KFC/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/KFC/300x600/index.html">300 × 600</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/KFC/">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">2 formats<br>300 × 250 · 300 × 600</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/KFC/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p38" data-category="HTML5" data-search="CCV Product benefits HTML5 · ANIMATION  160x600 300x250 300x600 320x240 336x280 728x90">
+ <button type="button" class="card" aria-expanded="false" aria-controls="case-p38" aria-label="Preview CCV — Product benefits">
+ <span class="art"><img loading="lazy" decoding="async" src="assets/images/ccv.jpg" alt="CCV — Product benefits"><span class="launch">Preview ↗</span></span>
+ <span class="caption"><span>CCV<small>Product benefits</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">HTML5<span aria-hidden="true"> / </span>6 formats</span></button>
+ <section class="inline-case" hidden id="case-p38" aria-labelledby="title-p38">
+ <div class="case-bar"><div class="switch"><button data-step="-1" aria-label="Previous project">←</button><span class="mono position"></span><button data-step="1" aria-label="Next project">→</button></div>
+ <button class="close-case">Close <span aria-hidden="true">×</span></button></div>
+ <div class="detail"><div class="stage-wrap"><div class="viewer"></div><div class="preview-info">
+ 
+ 
+ <div class="mono frame-size"></div>
+ 
+ </div></div>
+ <div class="story"><div class="mono">HTML5 · ANIMATION</div><h3 tabindex="-1" id="title-p38">CCV<br><span>Product benefits</span></h3>
+ 
+ <div class="format-bar"><label class="format-picker">Format
+ <select><option data-size="160x600" value="display/html5-ads/CCV_USP/160x600/index.html">160 × 600</option><option data-size="300x250" value="display/html5-ads/CCV_USP/300x250/index.html">300 × 250</option><option data-size="300x600" value="display/html5-ads/CCV_USP/300x600/index.html">300 × 600</option><option data-size="320x240" value="display/html5-ads/CCV_USP/320x240/index.html">320 × 240</option><option data-size="336x280" value="display/html5-ads/CCV_USP/336x280/index.html">336 × 280</option><option data-size="728x90" value="display/html5-ads/CCV_USP/728x90/index.html">728 × 90</option></select></label>
+ <button class="pill start" data-src="display/html5-ads/CCV_USP/">Replay ↻</button>
+ </div>
+ 
+ <div class="specs">6 formats<br>160 × 600 · 300 × 250 · 300 × 600 · 320 × 240 · 336 × 280 · 728 × 90</div>
+ <div class="case-actions"><button class="share-case" aria-live="polite">Copy project link</button>
+ <button class="copy-source" data-url="https://lazarsto.com/display/html5-ads/CCV_USP/" aria-live="polite">Copy original link</button></div>
+ </div></div></section></article><article id="p40" data-category="Weborama" data-search="Univé Homepage takeover Weborama HPTO ">
+<a class="card" href="https://previewer.weborama.nl/preview/55kR" target="_blank" rel="noopener noreferrer" aria-label="View Univé — Homepage takeover on Weborama (opens in a new tab)"> <span class="art"><img loading="lazy" decoding="async" src="assets/images/unive.jpg" alt="Univé — Homepage takeover"><span class="launch">View on Weborama ↗</span></span>
+ <span class="caption"><span>Univé<small>Homepage takeover</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Weborama<span aria-hidden="true"> / </span>HPTO</span></a></article><article id="p41" data-category="Weborama" data-search="Ziggo Rich media Weborama APTO ">
+<a class="card" href="https://previewer.weborama.nl/preview/jlj5" target="_blank" rel="noopener noreferrer" aria-label="View Ziggo — Rich media on Weborama (opens in a new tab)"> <span class="art"><img loading="lazy" decoding="async" src="assets/images/ziggo.jpg" alt="Ziggo — Rich media"><span class="launch">View on Weborama ↗</span></span>
+ <span class="caption"><span>Ziggo<small>Rich media</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Weborama<span aria-hidden="true"> / </span>APTO</span></a></article><article id="p42" data-category="Weborama" data-search="MediaMarkt Page takeover Weborama APTO ">
+<a class="card" href="https://previewer.weborama.nl/preview/jlmW" target="_blank" rel="noopener noreferrer" aria-label="View MediaMarkt — Page takeover on Weborama (opens in a new tab)"> <span class="art"><img loading="lazy" decoding="async" src="assets/images/mm_weborama.jpg" alt="MediaMarkt — Page takeover"><span class="launch">View on Weborama ↗</span></span>
+ <span class="caption"><span>MediaMarkt<small>Page takeover</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Weborama<span aria-hidden="true"> / </span>APTO</span></a></article><article id="p43" data-category="Weborama" data-search="Centraal Beheer Page takeover Weborama APTO ">
+<a class="card" href="https://previewer.weborama.nl/preview/lnwJ" target="_blank" rel="noopener noreferrer" aria-label="View Centraal Beheer — Page takeover on Weborama (opens in a new tab)"> <span class="art"><img loading="lazy" decoding="async" src="assets/images/cbapto.jpg" alt="Centraal Beheer — Page takeover"><span class="launch">View on Weborama ↗</span></span>
+ <span class="caption"><span>Centraal Beheer<small>Page takeover</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Weborama<span aria-hidden="true"> / </span>APTO</span></a></article><article id="p44" data-category="Weborama" data-search="HEMA Homepage takeover Weborama HPTO ">
+<a class="card" href="https://previewer.weborama.nl/preview/v6gr" target="_blank" rel="noopener noreferrer" aria-label="View HEMA — Homepage takeover on Weborama (opens in a new tab)"> <span class="art"><img loading="lazy" decoding="async" src="assets/images/hema.jpg" alt="HEMA — Homepage takeover"><span class="launch">View on Weborama ↗</span></span>
+ <span class="caption"><span>HEMA<small>Homepage takeover</small></span><span aria-hidden="true">↗</span></span>
+ <span class="mono badge">Weborama<span aria-hidden="true"> / </span>HPTO</span></a></article></div><a href="#work" class="return">Back to filters ↑</a>
 </section>
-
-<section id="portfolio" class="container block block--portfolio">
-    <div class="portfolio-filter">
-        <button class="filter-btn active" data-filter="all">All</button>
-    </div>
-    <div class="image-grid">
-        <!-- Dynamically loaded from portfolio.json -->
-    </div>
+<section class="wrap block split" id="about"><h2>About<i>.</i></h2>
+<div><p class="lead">I’m Lazar Stojković, a creative developer and motion designer with over 20 years in digital advertising.</p>
+<p>Based in Niš, Serbia, I design static banners and build interactive HTML5 ads. I specialize in dynamic campaigns, connecting reusable templates to live product feeds so prices and offers can change without rebuilding every ad. I adapt the layout and animation timing to each language and format.</p>
+<p>I also design editorial hero visuals, newsletters and data visualizations. I use typography, contrast and spacing to guide readers from a headline to the figure that supports it or the action they can take next.</p>
+<div class="proof-links"><a href="#project/p01/300x250">Explore a product feed ↗</a><a href="#project/unive-game/320x400">Try a playable ↗</a></div></div>
 </section>
-
-<section id="contact" class="container block block--contact">
-
-<h2>Get in touch!</h2>
+<section class="wrap block split" id="skills"><h2>Skills<i>.</i></h2>
+<dl class="skill-list">
+<dt>Creative development</dt>
+<dd>HTML5, CSS, JavaScript, GSAP and CreateJS for animated banners, rich media and playable ads.</dd>
+<dt>Dynamic creative optimization (DCO)</dt>
+<dd>Modular templates, JSON, XML and CSV feeds, automated product updates, localization and cross-format testing.</dd>
+<dt>Design and motion</dt>
+<dd>Figma, Photoshop and Illustrator for layouts, storyboards and artwork. After Effects and Animate for motion graphics and animation.</dd>
+<dt>Editorial design</dt>
+<dd>Hero visuals, newsletter layouts, charts and infographics, with a focus on typography, visual hierarchy and mobile readability.</dd>
+<dt>AI tools and workflows</dt>
+<dd>Generative visuals for concept exploration, AI-assisted motion and video editing, and AI-powered development for prototyping, debugging and automating repetitive coding tasks.</dd>
+</dl>
+</section>
+</main>
+<footer id="contact"><div class="wrap block">
+<section class="contact" aria-labelledby="contact-title">
+<div><h2 id="contact-title">Get in touch<i>!</i></h2>
 <p>Contact me on one of the following and I'll get back to you as soon as I can. In the meantime, feel free to have a look around.</p>
-<p>lazarsto@gmail.com</p>
-<p>
-<a href="mailto:lazarsto@gmail.com" class="button" title="Email"><i class="fa-solid fa-envelope"></i></a>
-<a href="https://www.linkedin.com/in/lazar-stojkovic-369867a/" target="_blank" class="button" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-</p>
-
-<div class="item item--iphone">
-	<div class="item phone_screen"><video width="472" height="270" autoplay muted loop><source type="video/mp4" src="display/video-ads/no-limits.mp4"></video></div>
-
-	<div class="item phone-s">
-    	<img src="./images/mobilescreen.png">
-    </div>
-</div>
-
-<p><a href="#intro" class="internal handwriting">back to the beginning<i class="arrow fa-solid fa-angle-up"></i></a></p>
+<a class="mail" href="mailto:lazarsto@gmail.com">lazarsto@gmail.com</a>
+<div class="channels"><button class="copy-email" type="button">Copy email</button>
+<a href="mailto:lazarsto@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+<a href="https://www.linkedin.com/in/lazar-stojkovic-369867a/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M3 8h4v13H3zM5 2a2.3 2.3 0 1 1 0 4.6A2.3 2.3 0 0 1 5 2M10 8h4v1.8C16 6.4 22 7 22 13v8h-4v-7c0-4-4-4-4 0v7h-4z"/></svg>LinkedIn ↗</a>
+</div></div>
+<div class="phone"><div class="device">
+<video muted loop playsinline preload="none" aria-label="No Limits motion design preview" data-video="display/video-ads/no-limits.mp4"></video>
+<img loading="lazy" src="assets/images/mobilescreen.png" alt="">
+</div><button class="video-toggle" type="button">Play video</button></div>
 </section>
-
-<footer class="footer">
-<div class="container">
-<p>© <span class="current-year">2025</span> LazarSto.com All rights reserved.</p>
-</div>
-</footer>
-
-<!-- YouTube Video Modal -->
-<div id="videoModal" class="video-modal">
-    <div class="video-modal__overlay"></div>
-    <div class="video-modal__content">
-        <button class="video-modal__close">&times;</button>
-        <div class="video-modal__wrapper">
-            <iframe id="videoFrame" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-    </div>
-</div>
-
-</body></html>
+<div class="end"><span>© Lazar Stojković</span><a href="#intro">Back to the beginning ↑</a></div>
+</div></footer></body></html>

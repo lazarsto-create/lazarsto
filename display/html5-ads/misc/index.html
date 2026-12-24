@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta charset="UTF-8">
 <title>Banner Preview</title>
 
@@ -49,9 +49,10 @@ cursor:pointer;
 
 </style>
 
-</head>
+<link rel="stylesheet" href="../../feed-layout.css">
+<script type="module">import {observeSlots} from '../../feed-layout.js'; observeSlots(document)</script></head>
 
-<body>
+<body class="campaign">
 
 <h1>HTML5 Banner Preview</h1>
 
@@ -92,22 +93,22 @@ let width = size.split("x")[0];
 let height = size.split("x")[1];
 
 let div = document.createElement("div");
-div.className="banner";
+div.className="banner"; div.style.setProperty("--card",Math.max(180,width)+"px");
 
 div.innerHTML = `
 
 <div class="header">
 <strong>${folder}</strong>
-<button onclick="reload('frame${i}')">↻</button>
+<button aria-label="Replay ${folder}" onclick="reload('frame${i}')">↻</button>
 </div>
 
-<iframe
+<div class="feed-slot" style="--native:${width}px;--ratio:calc(${width} / ${height});aspect-ratio:${width}/${height}"><iframe loading="lazy" title="${folder}"
 id="frame${i}"
 src="${folder}/index.html"
 width="${width}"
 height="${height}"
 scrolling="no">
-</iframe>
+</iframe></div>
 
 `;
 

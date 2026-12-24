@@ -1,7 +1,17 @@
 (async function loadFeedAndImages(){
   try{
     const csvPath = window.currentCsvPath || '../../csv/ikea-Tables.csv';
-    const raw = await fetch(csvPath).then(r=>{
+    const raw = location.protocol==='file:' ? await new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='../../csv/preview-tables.js';
+      script.onload=()=>{
+        const name=csvPath.split('/').pop();
+        const feeds=window.ikeaFeeds;
+        resolve(Object.hasOwn(feeds,name) ? feeds[name] : feeds['ikea-Tables.csv']);
+      };
+      script.onerror=reject;
+      document.head.append(script);
+    }) : await fetch(csvPath).then(r=>{
       if(!r.ok) throw new Error('HTTP status '+r.status);
       return r.text();
     });

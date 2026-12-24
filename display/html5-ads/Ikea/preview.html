@@ -10,7 +10,7 @@
       margin: 0;
       background: #f3f4f6;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      overflow-x: hidden;
+
     }
 
     .preview-shell {
@@ -97,29 +97,15 @@
     }
     .replay-ad-button:hover { background: #f3f4f6; border-color: #9ca3af; }
 
-    /* ── scale mechanics ── */
-    .ad-scale-outer {
-      width: 100%;
-      overflow: hidden;
-      position: relative;
-    }
-    .ad-scale-wrapper {
-      transform-origin: top center;
-      display: block;
-      margin: 0 auto;
-    }
-    .ad-frame {
-      border: 0;
-      overflow: hidden;
-      display: block;
-    }
   </style>
+<link rel="stylesheet" href="../../feed-layout.css">
 </head>
 <body>
   <div class="preview-shell" id="preview-shell">
-    <div class="toolbar-container">
+    <div class="toolbar-container" id="controls">
       <div class="toolbar-left">
         <span class="toolbar-title">Feed preview</span>
+        <a class="feed-jump" href="#first-ad">Jump to banners ↓</a>
         <label for="csv-select">CSV:</label>
         <select id="csv-select"></select>
         <label for="products-select">Products:</label>
@@ -134,11 +120,11 @@
         <input id="cta-input" type="text" placeholder="Shop Now" />
         <label for="header-image-select">Header image:</label>
         <select id="header-image-select"></select>
-        <button id="header-button" type="button">Upload…</button>
+        <button id="header-button" aria-label="Upload header image" type="button">Upload…</button>
         <input id="header-file" type="file" accept="image/*" style="display:none" />
         <label for="header-video-select">Header video:</label>
         <select id="header-video-select"></select>
-        <button id="header-video-button" type="button">Upload…</button>
+        <button id="header-video-button" aria-label="Upload header video" type="button">Upload…</button>
         <input id="header-video-file" type="file" accept="video/*" style="display:none" />
         <button id="download-zip-button" type="button" style="background:#1a56db;color:#fff;border-color:#1a56db;font-weight:600;">⬇ Download ZIP</button>
       </div>
@@ -146,7 +132,8 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script>
+  <script type="module">
+    import { mountAd } from "../../feed-layout.js";
     document.addEventListener('DOMContentLoaded', async function () {
 
       const shell = document.getElementById('preview-shell');
@@ -197,45 +184,25 @@
           container.innerHTML = `
             <div class="ad-header">
               <h2>Ad Preview – ${size}</h2>
-              <button class="replay-ad-button" data-ad="${size}">↻</button>
-            </div>
-            <div class="ad-scale-outer">
-              <div class="ad-scale-wrapper" data-ad-width="${adW}" data-ad-height="${adH}">
-                <iframe
-                  class="ad-frame"
-                  data-size="${size}"
-                  src="ads/${size}/index.html"
-                  width="${adW}"
-                  height="${adH}"
-                  scrolling="no"
-                ></iframe>
-              </div>
+              <button class="replay-ad-button" aria-label="Replay ${size}" data-ad="${size}">↻</button>
             </div>
           `;
+          container.style.width = Math.max(205, adW + 20) + "px";
+          if (!shell.querySelector(".ads-row") && !row.firstChild) container.id = "first-ad";
+          const frame = document.createElement("iframe");
+          frame.width = adW;
+          frame.height = adH;
+          frame.className = "ad-frame";
+          frame.dataset.size = size;
+          frame.src = "ads/" + size + "/index.html";
+          mountAd(container, frame);
           row.appendChild(container);
         });
 
         shell.appendChild(row);
       });
 
-      // ── scaling (shrink only, never upscale) ─────────────────
-      function scaleAds() {
-        document.querySelectorAll('.ad-scale-wrapper').forEach(wrapper => {
-          const adW   = parseInt(wrapper.dataset.adWidth);
-          const adH   = parseInt(wrapper.dataset.adHeight);
-          const outer = wrapper.parentElement;
-          const available = outer.clientWidth;
-          if (!available) return;
-          const scale = Math.min(1, available / adW);
-          wrapper.style.width     = adW + 'px';
-          wrapper.style.height    = adH + 'px';
-          wrapper.style.transform = scale < 1 ? `scale(${scale})` : '';
-          outer.style.height      = (adH * scale) + 'px';
-        });
-      }
-
-      window.addEventListener('resize', scaleAds);
-      requestAnimationFrame(() => requestAnimationFrame(scaleAds));
+      shell.insertAdjacentHTML("beforeend", '<a class="feed-jump" href="#controls">Back to feed controls ↑</a>');
 
       // ── toolbar wiring ────────────────────────────────────────
       const csvSelect         = document.getElementById('csv-select');

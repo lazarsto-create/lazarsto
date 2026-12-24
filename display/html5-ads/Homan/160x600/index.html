@@ -9,6 +9,7 @@
 -->
 <html>
 <head>
+<script src="../../../native-stage.js"></script>
 <meta charset="UTF-8">
 <meta name="authoring-tool" content="Adobe_Animate_CC">
 <title>index</title>
@@ -54,13 +55,14 @@ function handleComplete(evt,comp) {
 		createjs.Ticker.framerate = lib.properties.fps;
 		createjs.Ticker.addEventListener("tick", stage);
 	}	    
-	//Code to support hidpi screens and responsive scaling.
-	AdobeAn.makeResponsive(false,'both',false,1,[canvas,anim_container,dom_overlay_container]);	
+	// Native preview coordinates
+	setNativeStage(canvas, stage, lib.properties);	
 	AdobeAn.compositionLoaded(lib.properties.id);
 	fnStartAnimation();
 }
 </script>
 <!-- write your code here -->
+<style data-preview-size>html{margin:0;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0}</style>
 </head>
 <body onload="init();" style="margin:0px;">
 	<div id="animation_container" style="background-color:rgba(255, 255, 255, 1.00); width:160px; height:600px">

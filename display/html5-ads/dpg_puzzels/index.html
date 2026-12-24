@@ -14,18 +14,22 @@
   .banner-wrapper { display:flex; flex-direction:column; align-items:center; }
   .banner-frame { border:1px solid #ccc; margin-top:6px; background:#fff; }
 </style>
+<link rel="stylesheet" href="../../feed-layout.css">
 </head>
-<body>
+<body class="editor">
 
 <div class="sidebar" id="controls">
+  <a class="feed-jump" href="#banners-container">Jump to banners ↓</a>
   <label for="brand-select">Select Brand:</label>
   <select id="brand-select"></select>
   <div class="dynamic-fields"></div>
 </div>
 
 <div class="banners" id="banners-container"></div>
+<a class="feed-jump" href="#controls">Back to feed controls ↑</a>
 
 <script type="module">
+import { mountAd } from '../../feed-layout.js';
 import { project } from './manifest.js';
 
 const brandSelect = document.getElementById('brand-select');
@@ -88,6 +92,7 @@ if (brandField && Array.isArray(brandField.options)) {
     const input = document.createElement('input');
     input.type = 'text';
     input.id = id;
+    label.htmlFor = id;
     input.value = (value ?? '').toString();
 
     dynamicFieldsContainer.appendChild(label);
@@ -105,6 +110,7 @@ if (brandField && Array.isArray(brandField.options)) {
     const input = document.createElement('input');
     input.type = 'text';
     input.id = id;
+    label.htmlFor = id;
     input.value = (value ?? '').toString();
 
     dynamicFieldsContainer.appendChild(label);
@@ -179,7 +185,8 @@ const iframes = {};
   iframe.width = width || 300;
   iframe.height = height || 250;
   iframe.src = `sizes/${size}/index.html?${buildQueryParams(size)}`;
-  wrapper.appendChild(iframe);
+  wrapper.style.width = Math.max(180, width) + "px";
+  mountAd(wrapper, iframe);
 
   bannersContainer.appendChild(wrapper);
   iframes[size] = iframe;
@@ -195,9 +202,14 @@ function updateAllBanners() {
     iframes[size].src = `sizes/${size}/index.html?${buildQueryParams(size)}&t=${Date.now()}`;
   });
 }
+let pendingUpdate;
+function scheduleUpdate() {
+  clearTimeout(pendingUpdate);
+  pendingUpdate = setTimeout(updateAllBanners, 250);
+}
 brandSelect.addEventListener('change', updateAllBanners);
-Object.values(textInputs).forEach(el => el.addEventListener('input', updateAllBanners));
-Object.values(imageInputs).forEach(el => el.addEventListener('input', updateAllBanners));
+Object.values(textInputs).forEach(el => el.addEventListener('input', scheduleUpdate));
+Object.values(imageInputs).forEach(el => el.addEventListener('input', scheduleUpdate));
 </script>
 </body>
 </html>

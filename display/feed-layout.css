@@ -1,0 +1,57 @@
+/* Shared by the product-feed preview and the five DCO editors. */
+html { scrollbar-gutter:stable }
+body { overflow-wrap:anywhere }
+input, select, button { max-width:100%; min-width:0; min-height:44px; font:inherit; font-size:16px }
+button { cursor:pointer; touch-action:manipulation }
+.feed-slot {
+  position:relative;
+  flex:none;
+  width:min(100%,var(--native),calc(max(100vh - 76px, 100px) * var(--ratio)));
+  width:min(100%,var(--native),calc(max(100svh - 76px, 100px) * var(--ratio)));
+  margin:0 auto;
+  overflow:hidden;
+}
+.feed-slot iframe {
+  position:absolute;
+  inset:0 auto auto 0;
+  display:block;
+  visibility:hidden;
+  margin:0;
+  border:0;
+  max-width:none;
+  transform-origin:0 0;
+}
+body.editor { display:grid; grid-template-columns:280px minmax(0,1fr); align-items:start }
+.editor .sidebar { float:none; min-width:0; position:sticky; top:0; height:100vh; height:100svh }
+.editor .banners { margin:0; min-width:0; justify-content:center; align-items:flex-start; padding:12px; gap:20px }
+.editor .banner-wrapper { min-width:0; max-width:100%; flex:none; gap:6px }
+.editor .banner-wrapper button { width:auto; max-width:100%; margin:0 }
+.editor select,.editor input[type="text"],.editor button,.toolbar-left #cta-input { font-size:16px }
+.editor .hint { color:#555 }
+.feed-jump { display:none }
+.preview-shell { padding:12px; gap:16px }
+.toolbar-container { position:static }
+.toolbar-left select,.toolbar-left button,.toolbar-left #cta-input { padding:6px; border:1px solid #aaa; border-radius:4px }
+.ads-row { width:100%; min-width:0 }
+.ad-container { flex:none; max-width:100%; padding:10px; gap:8px }
+.ad-header { gap:4px }
+.ad-header .replay-ad-button { min-width:44px }
+@media(max-width:720px){
+  body.editor { display:block }
+  .editor .sidebar { width:100%; height:auto; position:static; overflow:visible; border:0; padding:12px }
+  .editor .banners { padding:8px; gap:16px }
+  .feed-jump { display:flex; min-height:44px; align-items:center; justify-content:center; font-weight:600; font-size:14px; color:#154693 }
+  .preview-shell { padding:8px }
+  .toolbar-container { padding:8px }
+  .toolbar-left { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:6px }
+  .toolbar-left label { font-size:14px }
+  .toolbar-left #cta-input,.toolbar-left select { width:100% }
+  .toolbar-left button { grid-column:2 }
+  .toolbar-left .toolbar-title,.toolbar-left #download-zip-button,.toolbar-left .feed-jump { grid-column:1/-1 }
+}
+/* Direct campaign URLs use the same native-size canvas as the feed editors. */
+body.campaign { margin:0; padding:clamp(8px,3vw,20px); overflow-x:visible }
+.campaign .banner-item,.campaign .banner { width:var(--card); min-width:0; max-width:100%; padding:0 }
+.campaign .header,.campaign .banner-header { gap:6px; padding:0; margin-bottom:8px }
+.campaign button { min-width:44px; padding:4px }
+.campaign .banner-frame { display:block; border:none }

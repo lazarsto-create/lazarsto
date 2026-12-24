@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<script src="../../../native-stage.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="ad.size" content="width=300,height=600">
@@ -45,7 +46,7 @@ function handleComplete(evt, comp) {
 		createjs.Ticker.framerate = lib.properties.fps;
 		createjs.Ticker.addEventListener("tick", stage);
 	}
-	AdobeAn.makeResponsive(false, "both", false, 1, [canvas, anim_container]);	
+	setNativeStage(canvas, stage, lib.properties);	
 	AdobeAn.compositionLoaded(lib.properties.id);
 	fnStartAnimation();
 }
@@ -55,6 +56,7 @@ body { margin: 0; padding: 0; overscroll-behavior: none; }
 #animation_container { position: relative; overflow: hidden; cursor: pointer; background: #ffffff; height: 600px; }
 #animation_container > * { position: absolute; }
 </style>
+<style data-preview-size>html{margin:0;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0}</style>
 </head>
 <body onload="init();">
 	<a href="javascript:void(window.open(clickTag))">

@@ -64,7 +64,7 @@ var inputCTX = input.getContext('2d');
 var output = document.getElementById('output');
 var outputCTX = output.getContext('2d');
 
-var bufferData;
+
 
 var copy1 = new Image();
 copy1.src = 'assets/copy1.png';
@@ -87,9 +87,8 @@ function draw(element, positionX, positionY) {
    
     inputCTX.drawImage(element, positionX, positionY);
 
-    bufferData = inputCTX.getImageData(0, 0, 195, 96);
-
-    outputCTX.putImageData(bufferData, 0, 0);
+    outputCTX.globalCompositeOperation = "copy";
+    outputCTX.drawImage(inputCTX.canvas, 0, 0);
     outputCTX.globalCompositeOperation = "source-in";
     outputCTX.drawImage(copy1, 0, 0);
 }
