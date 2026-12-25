@@ -31,7 +31,7 @@ export function navigation(){
   const margin=Math.max(0,innerHeight-top-96)
   const marker=new IntersectionObserver(entries=>{
    for(const entry of entries){
-    const [link]=sections.find(([,section])=>section===entry.target)
+    const link=entry.target.id==='work'?work.querySelector('summary'):sections.find(([,section])=>section===entry.target)[0]
     if(entry.isIntersecting)link.setAttribute('aria-current','location')
     else link.removeAttribute('aria-current')
    }

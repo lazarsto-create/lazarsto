@@ -15,11 +15,13 @@
     // default values; may be overridden via localStorage
     window.products = 5;
     window.ctaText = "Shop Now";
+    var q = typeof URLSearchParams==="function" ? new URLSearchParams(window.location.search) : {get:function(){return null}};
+    window.ctaText = q.get("cta") || window.ctaText;
 
     // CSV path from root AI_template3/csv/, ad lives in ads/300x600/
     (function () {
       try {
-        var saved = window.localStorage && localStorage.getItem('adCsvPath'); // 'csv/...'
+        var selected=q.get('feed'); var saved=selected?'../../csv/'+selected:(window.localStorage && localStorage.getItem('adCsvPath')); // 'csv/...'
         if (saved) {
           var p = saved.replace(/^\.\//, '');
           // from ads/300x600 to AI_template3/csv => ../../csv/...
@@ -35,7 +37,7 @@
     // header image file name (in AI_template3/header_images/)
     (function () {
       try {
-        var headerSaved = window.localStorage && localStorage.getItem('adHeaderImageName');
+        var headerSaved = q.get('header') || (window.localStorage && localStorage.getItem('adHeaderImageName'));
         window.currentHeaderImageName = headerSaved || 'table.jpg';
       } catch (e) {
         window.currentHeaderImageName = 'table.jpg';
@@ -45,7 +47,7 @@
     // number of products (1–5)
     (function () {
       try {
-        var savedProducts = window.localStorage && localStorage.getItem('adProducts');
+        var savedProducts = q.get('products') || (window.localStorage && localStorage.getItem('adProducts'));
         var n = savedProducts ? parseInt(savedProducts, 10) : window.products;
         if (!n || isNaN(n)) n = 5;
         if (n < 1) n = 1;
@@ -57,6 +59,17 @@
     })();
   </script>
 <style data-preview-size>html{margin:0;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0}</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search),area=document.querySelector('.table-img');
+ if(!area)return;
+ const img=area.querySelector('img'),video=area.querySelector('.header-video');
+ const image=q.get('header'),clip=q.get('video');
+ if(img&&image!==null){img.src=image?(image.startsWith('blob:')?image:'../../header_images/'+image):'';img.style.display=image?'':'none';}
+ if(video){if(clip){video.src=clip.startsWith('blob:')?clip:'../../header_video/'+clip;video.style.display='block';video.muted=true;video.loop=true;video.play().catch(()=>{});}else video.style.display='none';}
+ if(image||clip)area.style.display='block';
+});
+</script>
 </head>
 <body>
   <div id="ad" aria-label="Advertisement - 300 by 600">

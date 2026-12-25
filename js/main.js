@@ -65,3 +65,33 @@ clip.onpause=()=>{toggleVideo.textContent='Play video'}
 new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncClip()},{threshold:.15}).observe(clip)
 reduced.addEventListener('change',syncClip)
 document.addEventListener('visibilitychange',syncClip)
+
+function campaignLab(){
+ const editor=document.querySelector('#editor')
+ const [title,cta,palette]=editor.querySelectorAll('input,select')
+ const stage=document.querySelector('#variants')
+ for(const size of ['300 × 250','160 × 600','728 × 90']){
+  const card=document.createElement('div')
+  card.innerHTML='<span>WAVE / FM</span><strong></strong><em></em>'
+  card.setAttribute('aria-label',size)
+  card.setAttribute('role','group')
+  stage.append(card)
+ }
+ function render(){
+  stage.classList.toggle("long-copy", title.value.length>16)
+  stage.style.setProperty('--tone',palette.value)
+  for(const card of stage.children){
+   card.querySelector('strong').textContent=title.value
+   card.querySelector('em').textContent=cta.value
+  }
+ }
+ editor.oninput=render
+ editor.querySelector('button').onclick=()=>{
+  title.value=title.defaultValue
+  cta.value=cta.defaultValue
+  palette.selectedIndex=0
+  render()
+ }
+ render()
+}
+campaignLab()

@@ -38,7 +38,7 @@ export function inlineViewer(all,visible,reduced,resize){
   close(false)
   const card=item.querySelector('.card'),panel=item.querySelector('.inline-case')
   const viewer=panel.querySelector('.viewer'),start=panel.querySelector('.start')
-  const sizes=panel.querySelector('select'),feed=panel.querySelector('.feed')
+  const sizes=panel.querySelector('.format-picker select')||panel.querySelector('select'),feed=panel.querySelector('.feed-select')
   const meter=panel.querySelector('.frame-size'),position=panel.querySelector('.position')
   const events=new AbortController()
   const state=active={item,card,panel,viewer,events}
@@ -94,7 +94,8 @@ export function inlineViewer(all,visible,reduced,resize){
    state.observer?.disconnect()
    ready(false)
    const option=feedMode?null:optionNow()
-   const src=previewSource(option?.value||start.dataset.src,Boolean(option))
+   let src=previewSource(option?.value||start.dataset.src,Boolean(option))
+   if(item.id==='p01'&&feed){const supportsHeader=optionNow()?.dataset.size!=='300x250';const q=new URLSearchParams({feed:feed.value,products:panel.querySelector('.product-count')?.value||'3',cta:panel.querySelector('.cta-copy')?.value||'Shop Now',header:supportsHeader?(panel.dataset.headerBlob||panel.querySelector('.header-image')?.value||'table.jpg'):'',video:supportsHeader?(panel.dataset.videoBlob||panel.querySelector('.header-video')?.value||''):''});src+=(src.includes('?')?'&':'?')+q}
    const frame=document.createElement('iframe')
    frame.title=panel.querySelector('h3').innerText+' preview'
    if(watch){
@@ -113,6 +114,29 @@ export function inlineViewer(all,visible,reduced,resize){
    frame.allowFullscreen=true
    frame.src=src
    viewer.replaceChildren(frame)
+   const fieldList=panel.querySelector('.dco-field-list')
+   if(fieldList&&item.id!=='p01'){
+    fieldList.replaceChildren()
+    frame.addEventListener('load',()=>{
+     if(viewer.firstElementChild!==frame)return
+     let params
+     try{params=new URL(frame.src,location.href).searchParams}catch{return}
+     const fields=frame.contentWindow.portfolioFields||Object.fromEntries(params)
+     for(const [key,defaultValue] of Object.entries(fields)){
+      const value=params.get(key)??(typeof defaultValue==='string'?defaultValue:JSON.stringify(defaultValue))
+      const label=document.createElement('label')
+      label.textContent=key.replaceAll('_',' ')
+      const input=document.createElement('input')
+      input.type='text';input.value=value;input.dataset.key=key
+      input.setAttribute('aria-label',key)
+      label.append(input);fieldList.append(label)
+      listen(input,()=>{
+       const next=new URL(frame.src,location.href);next.searchParams.set(key,input.value)
+       frame.src=next.href
+      },'change')
+     }
+    },{once:true})
+   }
    if(option){
     const [w,h]=option.dataset.size.split('x').map(Number)
     frame.style.width=w+'px'
@@ -129,11 +153,28 @@ export function inlineViewer(all,visible,reduced,resize){
     state.observer.observe(viewer)
     fit()
    }else if(meter)meter.textContent=feedMode?'Feed controls':''
-   if(feed)feed.textContent=feedMode?'Back to banner':'Explore feed'
    start.textContent=watch?'Reload video ↻':'Replay ↻'
    syncUrl()
   }
-  if(feed)feed.textContent='Explore feed'
+  if(feed)feed.value='ikea-Tables.csv'
+  if(item.id==='p01'){
+   const count=panel.querySelector('.product-count'),cta=panel.querySelector('.cta-copy'),header=panel.querySelector('.header-image'),video=panel.querySelector('.header-video')
+   count.value='3'
+   const syncHeaderControls=()=>{
+    const supportsHeader=optionNow()?.dataset.size!=='300x250'
+    for(const el of [header,video,panel.querySelector('.upload-header-image'),panel.querySelector('.upload-header-video')]){
+     if(el)el.closest('label')?.toggleAttribute('hidden',!supportsHeader)
+    }
+   }
+   syncHeaderControls()
+   const update=()=>load()
+   listen(feed,update,'change');listen(count,update,'change');listen(header,update,'change');listen(video,update,'change')
+   const imageFile=panel.querySelector('.header-image-file'),videoFile=panel.querySelector('.header-video-file')
+   listen(panel.querySelector('.upload-header-image'),()=>imageFile.click());listen(panel.querySelector('.upload-header-video'),()=>videoFile.click())
+   listen(imageFile,()=>{if(imageFile.files[0]){panel.dataset.headerBlob=URL.createObjectURL(imageFile.files[0]);panel.dataset.videoBlob='';update()}},'change')
+   listen(videoFile,()=>{if(videoFile.files[0]){panel.dataset.videoBlob=URL.createObjectURL(videoFile.files[0]);panel.dataset.headerBlob='';update()}},'change')
+   let editTimer;listen(cta,()=>{clearTimeout(editTimer);editTimer=setTimeout(update,350)},'input')
+  }
   // YouTube waits for the user to press play, even in reduced-motion mode.
   if(!start||(reduced.matches&&!watch)){
    artwork()
@@ -142,8 +183,8 @@ export function inlineViewer(all,visible,reduced,resize){
   }else load()
   listen(start,load)
   // Preserve the user's scroll position while switching placements.
-  listen(sizes,()=>{feedMode=false;load()},'change')
-  listen(feed,()=>{feedMode=!feedMode;load()})
+  listen(sizes,()=>{feedMode=false;if(item.id==='p01'){for(const el of panel.querySelectorAll('.header-image,.header-video,.upload-header-image,.upload-header-video'))el.closest('label')?.toggleAttribute('hidden',sizes.selectedOptions[0]?.dataset.size==='300x250')}load()},'change')
+  listen(feed,()=>{},'change')
   listen(panel.querySelector('.close-case'),()=>close())
   function copyAction(button,label,value){
    if(!button)return
@@ -161,10 +202,7 @@ export function inlineViewer(all,visible,reduced,resize){
    })
   }
   const copy=panel.querySelector('.copy-source')
-  copyAction(copy,'Copy original link',()=>copy.dataset.url)
-  const share=panel.querySelector('.share-case')
-  if(share)share.hidden=location.protocol==='file:'
-  copyAction(share,'Copy project link',()=>new URL(link(),location.href).href)
+  if(copy)listen(copy,()=>window.open(copy.dataset.url,'_blank','noopener,noreferrer'))
   for(const step of panel.querySelectorAll('[data-step]')){
    step.hidden=list.length<2
    listen(step,()=>open(list[(list.indexOf(item)+Number(step.dataset.step)+list.length)%list.length]))
@@ -182,7 +220,8 @@ export function inlineViewer(all,visible,reduced,resize){
    const selected=[...sizes.options].findIndex(v=>tokens.some(t=>v.label.toLowerCase().replace(/\s*×\s*/g,'x').includes(t)))
    if(selected>=0)sizes.selectedIndex=selected
    else if(!location.hash?.startsWith('#project/'+item.id)&&!item.dataset.opened){
-    const preferred=[...sizes.options].findIndex(v=>v.dataset.size==='300x250')
+    const options=[...sizes.options]
+    const preferred=options.findIndex(v=>v.dataset.size==='300x600')>=0?options.findIndex(v=>v.dataset.size==='300x600'):options.findIndex(v=>v.dataset.size==='300x250')
     if(preferred>=0)sizes.selectedIndex=preferred
    }
    item.dataset.opened='yes'

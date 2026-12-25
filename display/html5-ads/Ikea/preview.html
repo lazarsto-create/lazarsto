@@ -126,7 +126,6 @@
         <select id="header-video-select"></select>
         <button id="header-video-button" aria-label="Upload header video" type="button">Upload…</button>
         <input id="header-video-file" type="file" accept="video/*" style="display:none" />
-        <button id="download-zip-button" type="button" style="background:#1a56db;color:#fff;border-color:#1a56db;font-weight:600;">⬇ Download ZIP</button>
       </div>
     </div>
   </div>
@@ -395,29 +394,6 @@
           withAdDocs(doc => applyHeaderMedia(doc));
         };
       }
-      // ── Download ZIP for Google Studio ────────────────────────
-      document.getElementById('download-zip-button').onclick = async function () {
-        const btn = this;
-        btn.disabled = true;
-        btn.textContent = '⏳ Building…';
-        try {
-          const zip = new JSZip();
-
-          // Google Studio animation.js template (replaces CSV fetch)
-          function buildStudioAnimationJs(originalJs) {
-            const studioInit = `// Google Studio DCO – dynamic content via Enabler
-function loadDynamicContent() {
-  var feed = dynamicContent.Feed_Name;
-  var count = Math.min(window.products || 3, feed.length);
-  var selectedItems = [];
-  for (var i = 0; i < count; i++) {
-    var row = feed[i];
-    selectedItems.push({
-      image3:  row.productImage  ? row.productImage.trim()  : '',
-      data8:   row.Headline      ? row.Headline.trim()      : '',
-      price16: row.Description   ? row.Description.trim()  : '',
-      price4:  row.price         ? row.price.trim()        : '',
-      url:     row.URL           ? row.URL.trim()          : ''
     });
   }
   window.selectedItems = selectedItems;

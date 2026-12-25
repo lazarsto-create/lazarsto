@@ -5,8 +5,8 @@
 .work-menu[open] summary::after{transform:translateY(1px) rotate(225deg)}
 .work-menu summary:hover,.work-menu[open] summary{color:#ac3600}
 .work-menu a{border-radius:12px}
-@media(min-width:1051px){.work-menu a{left:-20px;box-shadow:0 12px 22px #1515100b}}
-#mainNav>a[aria-current],#mainNav .work-menu:has([aria-current]) summary{color:#af3800}
+
+#mainNav>a[aria-current],#mainNav .work-menu summary[aria-current]{color:#af3800}
 #try-ads span{font-size:1.15em}
 #try-ads[aria-expanded=true]{color:#ac3600}
 #demo{width:min(100%,500px);justify-self:center;padding:clamp(12px,2.3vw,40px);background:var(--paper);border-radius:16px}

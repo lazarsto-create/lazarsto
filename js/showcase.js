@@ -72,7 +72,11 @@ export function showcase(reduced,refresh,resize){
  // Hash links work from the hero, a shared URL or browser history.
  function openHash(){
   const match=location.hash.match(/^#project\/([\w-]+)(?:\/([\w-]+))?$/)
-  if(!match){close(false);resize();return}
+  if(!match){
+   // A layout refresh interrupts native smooth scrolling to the new anchor.
+   if(grid.querySelector('.expanded'))close(false)
+   return
+  }
   const item=all.find(row=>row.id===match[1])
   if(!item)return
   if(search.value||filter!=='All'){search.value='';filter='All';update()}
@@ -80,7 +84,8 @@ export function showcase(reduced,refresh,resize){
   if(sizes){
    const options=[...sizes.options]
    const selected=options.findIndex(v=>v.value.split('/').at(-2)===match[2]||v.dataset.size===match[2])
-   sizes.selectedIndex=selected>=0?selected:Math.max(0,options.findIndex(v=>v.dataset.size==='300x250'))
+   const preferred=item.dataset.category==='DCO'?(options.some(v=>v.dataset.size==='300x600')?'300x600':options.some(v=>v.dataset.size==='300x250')?'300x250':options[0]?.dataset.size):null
+   sizes.selectedIndex=selected>=0?selected:Math.max(0,options.findIndex(v=>v.dataset.size===preferred))
   }
   if(item.dataset.category==='Weborama'){
    close(false)
