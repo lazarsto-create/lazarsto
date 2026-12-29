@@ -124,12 +124,16 @@
 </section>
 
 <section id="playable" class="wrap" aria-labelledby="playable-title">
-<div class="mono ikea-kicker" id="sound-match">Playable ads</div>
+<div class="mono ikea-kicker" id="sound-match"><span id="deal-play">Playable ads</span></div>
 <h2 id="playable-title"><b>Univé</b> <span>/</span> <b>Veilig op Weg</b><i>.</i></h2>
 <div class="playable-story">
 <div class="ikea-panel">
-<label class="ikea-brand-label">Brand
-<select autocomplete="off"><option>Univé</option><option>MediaMarkt</option></select>
+<label class="ikea-brand-label">Campaign
+<select autocomplete="off">
+<option value="unive-game">Univé / Veilig op Weg</option>
+<option value="deal-play">MediaMarkt / Final Countdown</option>
+<option value="sound-match">MediaMarkt / Sound Match</option>
+</select>
 </label>
 <div data-campaign>
 <h3>Take the wheel.</h3>
@@ -138,6 +142,14 @@
 <p>Univé · Car insurance<br>Netherlands · Dutch</p>
 <div class="mono">Technology</div>
 <p>HTML5 · CreateJS · GSAP</p>
+</div>
+<div data-campaign hidden>
+<h3>Time your tap.</h3>
+<p>Stop the marker in the yellow zone. Try three rounds, then explore phones, speakers or TVs at MediaMarkt.</p>
+<div class="mono">Campaign</div>
+<p>MediaMarkt · Retail promotion<br>Germany · German<br>Independent portfolio concept</p>
+<div class="mono">Technology</div>
+<p>HTML5 · GSAP</p>
 </div>
 <div data-campaign hidden>
 <h3>Find your sound.</h3>
@@ -149,7 +161,7 @@
 </div>
 </div>
 <div class="ikea-desk">
-<div class="ikea-sizes" role="group" aria-label="Playable ad format"><button data-file="display/html5-ads/unive-game/300x600/index.html" aria-pressed="true">300x600</button><button data-file="display/html5-ads/unive-game/320x400/index.html" aria-pressed="false">320x400</button><button data-file="display/html5-ads/unive-game/320x480/index.html" aria-pressed="false">320x480</button><button data-file="display/html5-ads/unive-game/970x250/index.html" aria-pressed="false">970x250</button><button hidden data-file="display/html5-ads/sound-match/300x600/index.html" aria-pressed="false">300x600</button></div>
+<div class="ikea-sizes" role="group" aria-label="Playable ad format"><button data-file="display/html5-ads/unive-game/300x600/index.html" aria-pressed="true">300x600</button><button data-file="display/html5-ads/unive-game/320x400/index.html" aria-pressed="false">320x400</button><button data-file="display/html5-ads/unive-game/320x480/index.html" aria-pressed="false">320x480</button><button data-file="display/html5-ads/unive-game/970x250/index.html" aria-pressed="false">970x250</button><button hidden data-file="display/html5-ads/sound-match/300x600/index.html" aria-pressed="false">300x600</button><button hidden data-file="display/html5-ads/deal-play/300x600/index.html" aria-pressed="false">300x600</button></div>
 <div class="ikea-live"></div>
 <div class="ikea-bar">
 <div class="mono ikea-result" aria-live="polite"></div>

@@ -6,17 +6,32 @@ export function playableAds(){
  const formats=section.querySelectorAll('[data-file]')
  const brand=section.querySelector('select')
  const titles=section.querySelectorAll('h2 b')
+ const deal=brand.querySelector('[value=deal-play]')
+ const cutoff=Date.parse('2026-12-31T20:00:00+01:00')
+ function refreshOffer(){
+  if(Date.now()<cutoff)return
+  deal.textContent='MediaMarkt / Technik Challenge'
+  if(deal.selected){
+   titles[1].textContent='Technik Challenge'
+   const live=stage.querySelector('iframe')
+   if(live)live.title=deal.text+' 300x600'
+  }
+ }
+ refreshOffer()
+ if(Date.now()<cutoff)setTimeout(refreshOffer,cutoff-Date.now()+20)
+ document.addEventListener('visibilitychange',refreshOffer)
  function selectCampaign(){
   const index=brand.selectedIndex
-  titles[0].textContent=brand.value
-  titles[1].textContent=index?'Sound Match':'Veilig op Weg'
+  refreshOffer()
+  const parts=brand.options[index].text.split(' / ')
+  titles.forEach((title,i)=>title.textContent=parts[i])
   section.querySelectorAll('[data-campaign]').forEach((panel,i)=>panel.hidden=i!==index)
-  for(const button of formats)button.hidden=button.dataset.file.includes('/sound-match/')!==Boolean(index)
+  for(const button of formats)button.hidden=!button.dataset.file.includes('/'+brand.value+'/')
   play(section.querySelector('[data-file]:not([hidden])'))
  }
  brand.onchange=()=>{
   selectCampaign()
-  history.replaceState(history.state,'',brand.selectedIndex?'#sound-match':'#playable')
+  history.replaceState(history.state,'',brand.selectedIndex?'#'+brand.value:'#playable')
  }
  const controls=section.querySelector('.steering')
  const result=section.querySelector('.ikea-result')
@@ -36,7 +51,7 @@ export function playableAds(){
   frame=document.createElement('iframe')
   frame.width=w
   frame.height=h
-  frame.title=brand.value+' – '+titles[1].textContent+' '+button.textContent
+  frame.title=brand.options[brand.selectedIndex].text+' '+button.textContent
   frame.src=previewSource(button.dataset.file)
   stage.replaceChildren(frame)
   fit()
@@ -59,8 +74,9 @@ export function playableAds(){
  stage.style.setProperty('--height','600px')
  observer.observe(stage)
  function deepLink(){
-  if(location.hash!=='#sound-match')return
-  brand.selectedIndex=1
+  const key=location.hash.slice(1)
+  if(!['sound-match','deal-play','playable'].includes(key))return
+  brand.value=key==='playable'?'unive-game':key
   selectCampaign()
  }
  window.addEventListener('hashchange',deepLink)

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="ad.size" content="width=300,height=600">
+<title>MediaMarkt · Final Countdown · Spielkonzept</title>
+<script defer src="../../gsap.min.js"></script>
+<script defer src="../../MediaMarkt-TV/logo.js"></script>
+<style>
+@font-face{font-family:MM;src:url(../../mediamarkt-smartphone/sizes/300x600/MMHeadlinePro.woff2)}
+*{box-sizing:border-box}
+body{margin:0;width:300px;height:600px;overflow:hidden;position:relative;color:white;background:#db001b;font:15px Arial,sans-serif;text-align:center;isolation:isolate;--yellow:#ffe148}
+body:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 47%,#ff8454 0,#ff2634 34%,transparent 65%),linear-gradient(170deg,#ef001c 15%,#b80019 75%);z-index:-2}
+#rays{position:absolute;width:570px;height:570px;top:-10px;left:-135px;background:repeating-conic-gradient(#fff2 0deg 5deg,transparent 5deg 14deg);mask-image:radial-gradient(#000 20%,transparent 63%);z-index:-1}
+header{height:51px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+[data-mm-logo]{width:172px;font:italic 900 21px Arial}
+svg{display:block;width:100%}
+small{font:700 10px Arial;letter-spacing:1px}
+h1{position:relative;z-index:1;margin:1px 0 0;transform:rotate(-5deg);font:45px/.95 MM,Arial;letter-spacing:-1px;text-transform:uppercase;text-shadow:0 4px #8b0018}
+h1 span{display:block}
+h1 span+span{font-size:36px;color:var(--yellow)}
+#expiry{position:absolute;top:143px;left:0;width:100%;font-weight:bold;font-size:14px}
+.show{position:absolute;width:180px;height:180px;left:60px;top:176px;display:grid;place-items:center}
+.disc{background:white;border-radius:50%;position:absolute;inset:0;box-shadow:0 0 0 7px #ffffff38,0 14px 25px #89000b55}
+.disc:after{content:"";position:absolute;inset:-14px;border-radius:100%;background:repeating-conic-gradient(white 0 1deg,transparent 1deg 6deg);mask-image:radial-gradient(transparent 66%,black 67%);opacity:.72}
+.show img{position:absolute;width:197px;height:193px;object-fit:contain;mix-blend-mode:multiply;transform:rotate(-12deg);filter:drop-shadow(2px 8px 5px #0002)}
+.show img:nth-of-type(2){width:234px;height:203px}
+.show img:nth-of-type(3){width:166px;transform:rotate(-6deg)}
+#round,#category{position:absolute;right:-39px;top:9px;background:#171717;padding:7px 12px;border-radius:30px;font:bold 13px Arial;transform:rotate(8deg)}
+#category{right:auto;left:50%;top:159px;transform:translateX(-50%);color:#161616;background:white;box-shadow:0 2px 6px #0003;white-space:nowrap}
+#feedback{position:absolute;top:372px;left:0;width:100%;margin:0;font-weight:bold}
+#track{position:absolute;top:402px;left:24px;width:252px;height:17px;background:#630010;border-radius:12px}
+#zone{display:block;position:absolute;left:37%;width:26%;height:100%;background:var(--yellow);border-radius:4px}
+#pin{display:block;position:absolute;top:-6px;left:-4px;background:white;border:2px solid #171717;border-radius:6px;height:29px;width:9px}
+button,a{touch-action:manipulation;cursor:pointer;border:0;color:inherit;font:bold 16px Arial;text-decoration:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pill{position:absolute;left:19px;width:262px;height:48px;border-radius:30px;display:grid;place-content:center}
+#hit{top:435px;background:#151515}
+#hit:active{scale:.97}
+#cta{top:494px;background:white;color:#161616;font-size:17px;box-shadow:0 4px #810018}
+#cta:hover{background:var(--yellow)}
+footer{position:absolute;top:557px;width:100%;font:11px/1.4 Arial}
+#result{position:absolute;top:368px;left:0;width:100%;font-weight:bold;font-size:16px}
+#best{top:28px;background:var(--yellow);color:#171717}
+#best:hover{background:white}
+.finished #category{display:none}
+.finished #cta{top:452px;background:#151515;color:white;box-shadow:none}
+.finished #hit{top:504px;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.finished #hit:hover,.finished #cta:hover{color:var(--yellow)}
+.finished.no-match #cta{top:406px;background:white;color:#171717}
+.finished.no-match #hit{top:464px}
+[hidden]{display:none!important}
+</style>
+<header><div data-mm-logo>MediaMarkt</div><small>KONZEPT</small></header>
+<div id="rays"></div>
+<h1><span>Final</span><span>Countdown</span></h1>
+<div id="expiry">Nur bis 31.12.2026, 20 Uhr</div>
+<div class="show">
+ <div class="disc"></div>
+ <img alt="Smartphone" src="../../MediaMarkt-TV/images/Galaxy-S26.webp">
+ <img hidden alt="Lautsprecher" src="../../MediaMarkt-TV/images/JBL-Charge-6.webp">
+ <img hidden alt="Fernseher" src="../../MediaMarkt-TV/images/GU55M70HAUXZG.webp">
+ <div id="round">Runde 1/3</div>
+ <div id="category">Smartphones</div>
+</div>
+<section id="game">
+ <p id="feedback" aria-live="polite">Triff den gelben Bereich!</p>
+ <div id="track"><span id="zone"></span><span id="pin"></span></div>
+</section>
+<section id="result" hidden>
+ <div role="status"></div>
+ <a id="best" class="pill" target="_blank" rel="noopener noreferrer"></a>
+</section>
+<button id="hit" class="pill">Stopp!</button>
+<a id="cta" class="pill" href="https://www.mediamarkt.de/de/campaign/lets-go-deals" target="_blank" rel="noopener noreferrer">Zu den Deals ↗</a>
+<footer><span>Solange der Vorrat reicht.<br></span>Beispielbilder · Kein Gewinnspiel</footer>
+<script>
+const $=selector=>document.querySelector(selector)
+const button=$('#hit'),game=$('#game'),result=$('#result'),pin=$('#pin'),zone=$('#zone')
+const photos=[...document.querySelectorAll('.show img')]
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const cutoff=Date.parse('2026-12-31T20:00:00+01:00')
+const base='https://www.mediamarkt.de/de/'
+const labels=['Smartphones','Lautsprecher','Fernseher']
+let best=-1
+function offer(){
+ const active=Date.now()<cutoff
+ if(!active){
+  $('h1').innerHTML='<span>Technik</span><span>Challenge</span>'
+  $('#expiry').textContent='Drei Runden. Wie gut bist du?'
+  $('footer span').hidden=true
+  $('#cta').textContent='Zu MediaMarkt ↗'
+  $('#cta').href=base
+  document.title='MediaMarkt · Technik Challenge · Spielkonzept'
+ }
+ const recommended=$('#best')
+ recommended.hidden=!active||best<0
+ document.body.classList.toggle('no-match',recommended.hidden)
+ if(!recommended.hidden){
+  recommended.href=base+'promo-list/nat_dpl_final_countdown_'+(best===0?'smartphones_wearables':'tv_audio')
+  recommended.textContent=best===0?'Smartphone-Deals ↗':'Deals für TV & Audio ↗'
+ }else recommended.removeAttribute('href')
+}
+offer()
+document.addEventListener('visibilitychange',offer)
+document.addEventListener('click',offer,true)
+if(Date.now()<cutoff)setTimeout(offer,Math.min(2147483647,cutoff-Date.now()+10))
+window.addEventListener('DOMContentLoaded',()=>{
+ const animated=window.gsap&&!reduced.matches
+ const hint=$('#feedback').textContent
+ let round=0,points=0,busy=false,start,position,frame,distance=Infinity
+ if(animated){
+  gsap.timeline().from('#rays',{rotate:-35,opacity:0,duration:1.25,ease:'power3.out'})
+   .from('h1 span',{y:-28,scale:1.5,opacity:0,stagger:.13,duration:.43,ease:'back.out(2)'},0)
+   .from('#expiry',{y:7,opacity:0,duration:.25},.38)
+   .from('.disc',{scale:.3,opacity:0,duration:.53,ease:'back.out(2)'},.15)
+  gsap.to('.disc',{rotation:60,duration:12,ease:'none'})
+ }
+ function tick(t){
+  const period=[1550,1250,1050][round]*(reduced.matches?2:1)
+  position=(1-Math.cos((t-start)*Math.PI/period))/2
+  pin.style.transform='translateX('+position*252+'px)'
+  frame=requestAnimationFrame(tick)
+ }
+ function play(){
+  busy=false
+  game.hidden=false
+  result.hidden=true
+  $('#round').textContent='Runde '+(round+1)+'/3'
+  $('#category').textContent=labels[round]
+  $('#feedback').textContent=hint
+  button.textContent='Stopp!'
+  photos.forEach((photo,i)=>photo.hidden=i!==round)
+  if(animated)gsap.from(photos[round],{scale:.35,rotation:32,opacity:0,duration:.53,ease:'back.out(1.6)',overwrite:true})
+  zone.style.left=[37,58,20][round]+'%'
+  start=performance.now()
+  tick(start)
+ }
+ button.onclick=()=>{
+  if(busy)return
+  if(round===3){
+   round=points=0;best=-1;distance=Infinity
+   document.body.classList.remove('finished')
+   if(Date.now()<cutoff)$('#cta').textContent='Zu den Deals ↗'
+   play();return
+  }
+  busy=true
+  cancelAnimationFrame(frame)
+  const left=[.37,.58,.20][round]
+  const success=position>=left&&position<=left+.26
+  if(success){
+   points++
+   const error=Math.abs(position-left-.13)
+   if(error<distance){best=round;distance=error}
+  }
+  $('#feedback').textContent=success?'Treffer! +1':'Daneben!'
+  button.textContent='Treffer: '+points+' / '+(round+1)
+  if(animated)gsap.fromTo('.show',{scale:1},{scale:success?1.1:.93,duration:.2,repeat:1,yoyo:true})
+  setTimeout(()=>{
+   if(++round<3){play();return}
+   busy=false
+   game.hidden=true
+   result.hidden=false
+   document.body.classList.add('finished')
+   $('#round').textContent=points+'/3 Treffer'
+   $('#result [role=status]').textContent=best<0?'Kein Treffer? Versuch’s nochmal!':'Bester Treffer: '+labels[best]
+   if(best>=0)photos.forEach((photo,i)=>photo.hidden=i!==best)
+   offer()
+   if(!$('#best').hidden)$('#cta').textContent='Alle Deals ansehen ↗'
+   button.textContent='Noch mal spielen ↻'
+   if(animated)gsap.from(result,{opacity:0,y:12,duration:.3})
+  },800)
+ }
+ play()
+})
+</script>
+</html>
