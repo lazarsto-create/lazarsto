@@ -1,0 +1,10 @@
+#ad,.nav,.pagination .bullet{border-color:#151315}
+.logo,.logo::before,.cta,.pagination .bullet.active{background:#090909}
+.logo strong{font:500 17px Arial,sans-serif;text-transform:uppercase;letter-spacing:4px;padding-left:4px}
+.nav img{filter:brightness(0)}
+.table-img{background:repeating-linear-gradient(-30deg,#090909 0 18px,#272327 18px 36px)}
+.table-img span,.table-img>:is(img,video)+span{font:italic 26px Georgia,serif;letter-spacing:-.6px}
+.slide-text{font-family:Georgia,serif}
+.cta{border-radius:0}
+@media(max-width:160px){.logo strong{font-size:15px}.table-img>:is(img,video)+span{font-size:22px}}
+@media(max-height:100px){.logo strong{font-size:14px}}

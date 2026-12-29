@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediaMarkt · Sound Match · Concept</title>
+<script defer src="../../gsap.min.js"></script>
+<script defer src="../../MediaMarkt-TV/logo.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:300px;height:600px;overflow:hidden;background:#df001b;color:white;font:16px Arial,sans-serif;text-align:center;position:relative;background-image:radial-gradient(circle at 50% 50%,#ff4242,transparent 65%)}
+header{height:58px;display:flex;justify-content:space-between;align-items:center;margin:0 17px;border-bottom:1px solid #fff5}
+strong{display:block;width:172px;font:italic 1000 22px Arial;letter-spacing:-1.5px}
+strong svg{display:block;width:100%;height:auto}
+small{font:bold 10px Arial;letter-spacing:1.2px}
+h1{font:1000 36px/.95 Arial;letter-spacing:-2px;margin:23px 0 10px}
+p{margin:0 auto;font-size:15px;line-height:1.3;width:260px}
+button,a{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffd850;outline-offset:2px}
+.action{display:block;background:#141414;border-radius:30px;font-weight:bold;text-decoration:none;line-height:49px;width:258px;margin:0 auto;position:absolute;bottom:28px;left:21px}
+.action:hover{background:#303030}
+.hero{font-size:56px;line-height:.87;letter-spacing:-3.6px;transform:rotate(-5deg);margin:26px 0 20px;text-shadow:0 4px #a80022}
+.disc{position:relative;display:grid;place-items:center;width:208px;height:208px;background:#fff;border-radius:50%;margin:26px auto 17px;box-shadow:0 0 0 10px #ffffff23,0 0 0 22px #ffffff17}
+.disc:before{content:"";position:absolute;inset:-15px;border:1px solid #fff9;border-radius:50%;animation:pulse 2s infinite}
+img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.disc img{width:198px;height:192px;transform:rotate(-13deg);animation:float 3s ease-in-out infinite;filter:drop-shadow(0 11px 6px #0003)}
+@keyframes float{50%{transform:translateY(-6px) rotate(-9deg)}}
+@keyframes pulse{to{transform:scale(1.25);opacity:0}}
+@keyframes flip{from{transform:rotateY(90deg)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 16px 12px}
+.card{height:106px;border-radius:14px;background:#191919;color:#fff;display:grid;place-content:center;box-shadow:0 3px #870019;overflow:hidden}
+.card:hover{background:#303030}
+.card svg{width:62px;fill:white}
+.card.open{background:white;color:#161616;animation:flip .18s ease-out;font-size:11px;font-weight:bold}
+.card img{width:112px;height:74px;margin-bottom:3px}
+.card.done{box-shadow:inset 0 0 0 3px #ffdf47}
+#status{font-weight:bold;margin-top:18px}
+.choice{background:white;color:#171717;border-radius:14px;display:flex;align-items:center;width:264px;height:92px;margin:10px auto;text-align:left;gap:9px;border:3px solid transparent;font-size:14px}
+.choice img{width:87px;height:70px}
+.choice span{font-size:12px;line-height:1.5}
+.choice b{font-size:14px;display:block}
+.choice[aria-pressed=true]{border-color:#ffdc38;background:#fff7c8}
+.choice[aria-pressed=true]:after{content:"✓";font-weight:bold;margin-left:auto;padding-right:8px}
+#again{position:absolute;bottom:6px;font-size:12px;left:0;width:100%;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important}}
+</style>
+<header><strong data-mm-logo aria-label="MediaMarkt">MediaMarkt</strong><small>CONCEPT</small></header>
+<main></main>
+<script>
+const products=[
+ ['JBL Flip 7','Compact and portable','_jbl-flip-7-bluetooth-lautsprecher-schwarz-wasserfest-2981842'],
+ ['Marshall Acton III','For your living room','_marshall-acton-iii-bluetooth-lautsprecher-schwarz-2812692'],
+ ['JBL Charge 6','Built-in power bank','_jbl-charge-6-bluetooth-lautsprecher-schwarz-wasserfest-2981824']
+]
+const main=document.querySelector('main')
+function photo(i){
+ return '<img alt="" src="../../MediaMarkt-TV/images/'+products[i][0].replaceAll(' ','-')+'.webp">'
+}
+main.innerHTML='<h1 class="hero">SOUND<br>MATCH</h1><p>Match all three pairs and<br>pick your favorite speaker.</p><div class="disc">'+photo(0)+'</div><small>JBL FLIP 7</small><button class="action">Play now →</button>'
+main.querySelector('button').onclick=start
+function start(){
+ const deck=[0,0,1,1,2,2]
+ for(let i=5;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[deck[i],deck[j]]=[deck[j],deck[i]]
+ }
+ let first=null,locked=false,moves=0,pairs=0
+ main.innerHTML='<h1>Sound Match</h1><p>Flip two cards at a time.<br>Can you match all three pairs?</p><div class="grid"></div><p id="status" role="status">0 / 3 pairs · 0 moves</p>'
+ const back='<svg viewBox="0 0 80 60" aria-hidden="true">'+[10,24,40,22,54,36,16,30,12].map((h,i)=>'<rect x="'+(i*9)+'" y="'+(30-h/2)+'" width="6" height="'+h+'" rx="3"/>').join('')+'</svg>'
+ const grid=main.querySelector('.grid')
+ deck.forEach((id,n)=>{
+  const card=document.createElement('button')
+  grid.append(card)
+  function close(){
+   card.className='card'
+   card.innerHTML=back
+   card.setAttribute('aria-label','Card '+(n+1))
+  }
+  close()
+  card.onclick=()=>{
+   if(locked||card.classList.contains('open'))return
+   card.classList.add('open')
+   card.innerHTML=photo(id)+products[id][0]
+   card.removeAttribute('aria-label')
+   if(!first){first={id,card,close};return}
+   moves++
+   const prev=first
+   first=null
+   if(prev.id===id){
+    pairs++
+    for(const el of [prev.card,card]){
+     el.classList.add('done')
+     el.setAttribute('aria-disabled','true')
+     el.lastChild.textContent='✓ '+products[id][0]
+    }
+    if(pairs===3)setTimeout(()=>finish(moves),850)
+   }else{
+    locked=true
+    setTimeout(()=>{prev.close();close();locked=false},850)
+   }
+   main.querySelector('#status').textContent=pairs+' / 3 pairs · '+moves+(moves===1?' move':' moves')
+  }
+ })
+ grid.firstChild.focus({preventScroll:true})
+}
+function finish(moves){
+ main.innerHTML='<h1>You did it!</h1><p>3 pairs in '+moves+' moves.<br>Which speaker is your pick?</p><div id="list"></div><a class="action" target="_blank" rel="noopener noreferrer"></a><button id="again">Play again</button>'
+ const link=main.querySelector('a'),list=main.querySelector('#list')
+ products.forEach(([name,feature,path],i)=>{
+  const item=document.createElement('button')
+  item.className='choice'
+  item.innerHTML=photo(i)+'<span><b>'+name+'</b>'+feature+'</span>'
+  list.append(item)
+  item.onclick=()=>{
+   for(const el of list.children)el.setAttribute('aria-pressed',el===item)
+   link.href='https://www.mediamarkt.de/de/product/'+path+'.html'
+   link.textContent='View '+name+' ↗'
+  }
+ })
+ list.firstChild.click()
+ list.firstChild.focus({preventScroll:true})
+ main.querySelector('#again').onclick=start
+}
+</script>
+</html>

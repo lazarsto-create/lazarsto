@@ -1,0 +1,51 @@
+#generator,#playable{padding:clamp(36px,5vw,90px) 0;border-top:1px solid var(--line)}
+#playable .steering button{font-size:20px;min-width:44px;min-height:44px;touch-action:manipulation}
+#playable .ikea-panel p:last-child{margin-bottom:0}
+@media(max-width:480px){#playable .ikea-sizes button{flex:0 0 44%}}
+.ikea-kicker{display:flex;align-items:center;gap:10px}
+.ikea-kicker:before{content:"";background:var(--accent);width:10px;height:10px;border-radius:50%}
+#ikea-title,#playable-title{margin:.28em 0 .6em;text-wrap:balance}
+#ikea-title span,#playable-title span{font-weight:400;color:#aaa9a1}
+#ikea-title i{font-style:normal;color:var(--accent)}
+:is(.ikea-story,.playable-story){display:grid;grid-template-columns:minmax(310px,32%) minmax(0,1fr);border-radius:22px;border:1px solid var(--line);overflow:hidden;background:white}
+.ikea-panel{padding:clamp(22px,2.5vw,46px);align-self:center}
+.ikea-panel h3{font-size:clamp(26px,2.1vw,40px);letter-spacing:-.05em}
+.ikea-panel p{color:#565650;font-size:16px;line-height:1.45;margin:12px 0 30px;max-width:46ch}
+.ikea-choices{display:grid;gap:8px;margin-top:12px}
+.ikea-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;margin-top:16px}
+.ikea-fields label,.ikea-media label{font-size:13px;font-weight:600;display:grid;gap:6px}
+.ikea-panel :is(input,select){line-height:1.2;font-family:inherit;font-size:14px;font-weight:400;color:inherit;border:1px solid var(--line);background:var(--paper);width:100%;min-width:0;height:39px;padding:0 9px;border-radius:10px;text-overflow:ellipsis}
+.ikea-media>div{display:grid;gap:6px;margin-top:14px}
+.ikea-hint{display:block;color:#62625d;font-size:12px;line-height:1.4;margin-top:12px}
+.ikea-choices button{display:flex;align-items:center;gap:12px;font-weight:600;text-align:left;letter-spacing:-.025em;padding:9px 14px 9px 9px;border-radius:14px;border:1px solid #deded9}
+.ikea-choices img{width:48px;height:48px;object-fit:contain;border-radius:8px;background:white;padding:3px}
+.ikea-choices button:after{content:"";margin-left:auto;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.ikea-choices [aria-pressed=true],.ikea-sizes [aria-pressed=true],.ikea-live button{background:var(--ink);color:white;border-color:var(--ink)}
+.ikea-choices [aria-pressed=true]:after{background:var(--accent);box-shadow:none}
+:is(.ikea-story,.playable-story) button:hover{border-color:var(--accent)}
+.ikea-desk{background:radial-gradient(#cecec7 .8px,transparent 1px) center/16px 16px,#edede8;display:flex;flex-direction:column;gap:16px;padding:clamp(16px,2vw,32px);min-width:0}
+.ikea-sizes,.ikea-bar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.ikea-sizes button,.ikea-live button,.ikea-replay{border:1px solid transparent;font-size:13px;font-weight:600;padding:10px 14px;border-radius:24px}
+.ikea-sizes [aria-pressed=false],.ikea-replay{background:white}
+.ikea-live{position:relative;flex:1 0 auto;min-height:clamp(280px,var(--height,282px),68vh);display:grid;place-items:center}
+.ikea-live iframe{position:absolute;left:50%;top:50%;border:none;max-width:none;box-shadow:0 12px 34px #17171520,0 0 0 1px #0001;background:white}
+.ikea-bar{justify-content:space-between}
+.ikea-result{font-size:11px}
+@media(max-width:850px){
+ :is(.ikea-story,.playable-story){grid-template-columns:minmax(0,1fr)}
+ .ikea-choices{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+ .ikea-panel p{margin:8px 0 18px}
+ .ikea-choices button{flex-direction:column;text-align:center;padding:8px;gap:4px;font-size:13px}
+ .ikea-choices button:after{display:none}
+ .ikea-desk{padding:12px 6px}
+ .ikea-sizes button{font-size:12px;padding:8px}
+ .ikea-bar{padding-inline:8px}
+}
+@media(max-width:480px){
+ .ikea-sizes button{flex:0 0 30%;padding-inline:2px}
+ .ikea-panel{padding:18px 14px}
+ .ikea-choices button{padding-inline:3px}
+}
+.ikea-brand-label{display:grid;gap:6px;margin-bottom:20px;font-size:13px;font-weight:600}
+.ikea-panel select.ikea-brand{font-weight:600;cursor:pointer}
+

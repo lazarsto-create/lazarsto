@@ -224,7 +224,7 @@ html,body{
     font-size:14px;
 }
 .price4::after {
-    content: "RSD";
+    content: "EUR";
     vertical-align: super;
     font-size: 7px;
     margin-left: 0.2em;

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>MediaMarkt preview · 970x250</title><link rel="stylesheet" href="../../../Ikea/ads/970x250/style.css"><link rel="stylesheet" href="../../../MediaMarkt-TV/tv.css"><script defer src="../../logo.js"></script><script>
+      const params=new URLSearchParams(location.search)
+      const categories={"MediaMarkt-DE-Smart-TVs.csv":["tv","Smart TVs"],"MediaMarkt-DE-Audio.csv":["audio","Audio"],"MediaMarkt-DE-Smartphones.csv":["phone","Smartphones"]}
+      const filename=Object.hasOwn(categories,params.get("feed"))?params.get("feed"):Object.keys(categories)[0]
+      const [group,label]=categories[filename]
+      window.products=Math.max(1,Math.min(5,Number(params.get("products"))||3))
+      window.ctaText=params.get("cta")||"Shop Now"
+      window.currentCsvPath="../../csv/"+filename
+      document.addEventListener("DOMContentLoaded",()=>{
+        const area=document.querySelector(".table-img")
+        if(!area||innerHeight===250&&innerWidth===300)return
+        area.querySelector("span").textContent=label
+        const clip=params.get("video")===group+".mp4"
+        const picture=params.get("header")??group+"-1.jpg"
+        if(!clip&&![group+"-1.jpg",group+"-2.jpg"].includes(picture))return
+        const asset=document.createElement(clip?"video":"img")
+        if(clip){
+          asset.className="header-video"
+          asset.muted=asset.loop=asset.playsInline=asset.autoplay=true
+        }else asset.alt=""
+        asset.src="../../headers/"+(clip?group+".mp4":picture)
+        asset.onerror=()=>asset.remove()
+        area.prepend(asset)
+        if(clip)asset.play().catch(()=>{asset.poster="../../headers/"+group+"-1.jpg"})
+      })
+    </script><body>
+  <div id="ad" aria-label="Advertisement - 970 by 250">
+    <div class="bg"></div>
+    <a id="ad-clickarea" href="" target="_blank" style="position:absolute;top:0;left:0;width:970px;height:250px;z-index:10;display:block;"></a>
+    <div class="logo">
+        <strong data-mm-logo aria-label="MediaMarkt">MediaMarkt</strong>
+    </div>
+    <div class="table-img"><span>Smart TVs</span></div>
+    <div class="media">
+        <div class="carousel"></div>
+    </div>
+
+    <div class="pagination"></div>
+    <div class="nav left" aria-label="Previous">
+        <img src="../../../Ikea/ads/970x250/arrow.svg" alt="Previous" />
+    </div>
+    <div class="nav right" aria-label="Next">
+        <img src="../../../Ikea/ads/970x250/arrow.svg" alt="Next" />
+    </div>
+    <div class="cta" aria-label="Call to Action">
+        <span class="cta-text"></span>
+    </div>
+  </div>
+
+  <!-- GSAP from CDN -->
+  <script src="../../../gsap.min.js"></script>
+  <script src="animation.js"></script>
+</body>
+</html>
