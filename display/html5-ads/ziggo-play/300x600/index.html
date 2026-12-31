@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="ad.size" content="width=300,height=600">
+<title>Ziggo · Wifi Challenge</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body data-state="intro">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wifi" viewBox="0 0 32 32"><path d="M3 11Q16 0 29 11M8 16q8-7 16 0M12 21q4-4 8 0" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/><circle cx="16" cy="26" r="2.3" fill="currentColor"/></symbol></svg>
+<header><img src="brand.svg" width="78" alt="Ziggo"><b id="tag">Wifi Garantie</b></header>
+<section id="offer">
+ <h1 id="headline">Wifi die werkt.<br><em>Gegarandeerd.</em></h1>
+ <div id="art"><img src="house.webp" width="274" alt="Huis met vier kamers"></div>
+ <p id="copy">Internet tot <b>8 Gbit/s</b><br><small>Beschikbaarheid verschilt per adres.</small></p>
+ <button id="start" class="cta">Speel Wifi Challenge <span>→</span></button>
+ <div id="finish" hidden>
+  <a class="cta" href="https://www.ziggo.nl/campagne/sneller" target="_blank" rel="noopener">Check beschikbaarheid <span>→</span></a>
+  <button id="again" class="link">↻ &nbsp; Opnieuw spelen</button>
+ </div>
+ <div id="timer"></div>
+</section>
+<section id="play" hidden>
+ <h2>Verbind je huis</h2>
+ <p id="guide" aria-live="polite"></p>
+ <div id="floors"><span>Kamers met wifi</span><strong id="score" role="status">0 / 4</strong></div>
+ <div id="board" role="group" aria-label="Verbind alle kamers">
+  <div id="rooms"><i></i><i></i><i></i><i></i></div>
+  <svg viewBox="0 0 256 256" id="links" aria-hidden="true">
+   <path d="M32 32H224M32 96H224M32 160H224M32 224H224M32 32V224M96 32V224M160 32V224M224 32V224" stroke="#afc6ff" stroke-dasharray="2 6" stroke-width="2"/>
+   <polyline id="wire" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div id="nodes"></div>
+ </div>
+ <div id="actions"><button id="undo">↶ Terug</button><button id="hint">Hint</button></div>
+ <button class="link" id="skip">Bekijk internet van Ziggo →</button>
+</section>
+</body></html>

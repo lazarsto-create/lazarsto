@@ -17,8 +17,12 @@ export function playableAds(){
    if(live)live.title=deal.text+' 300x600'
   }
  }
- refreshOffer()
- if(Date.now()<cutoff)setTimeout(refreshOffer,cutoff-Date.now()+20)
+ function scheduleExpiry(){
+  const remaining=cutoff-Date.now()
+  if(remaining<=0)return refreshOffer()
+  setTimeout(scheduleExpiry,Math.min(remaining+20,2147483647))
+ }
+ scheduleExpiry()
  document.addEventListener('visibilitychange',refreshOffer)
  function selectCampaign(){
   const index=brand.selectedIndex
@@ -26,8 +30,11 @@ export function playableAds(){
   const parts=brand.options[index].text.split(' / ')
   titles.forEach((title,i)=>title.textContent=parts[i])
   section.querySelectorAll('[data-campaign]').forEach((panel,i)=>panel.hidden=i!==index)
-  for(const button of formats)button.hidden=!button.dataset.file.includes('/'+brand.value+'/')
-  play(section.querySelector('[data-file]:not([hidden])'))
+  const available=[...formats].filter(button=>button.dataset.file.includes('/'+brand.value+'/'))
+  for(const button of formats)button.hidden=!available.includes(button)
+  section.querySelector('.ikea-sizes').hidden=available.length===1
+  if(available.length===1)stage.scrollIntoView({block:'center',behavior:'instant'})
+  play(available[0])
  }
  brand.onchange=()=>{
   selectCampaign()
@@ -75,10 +82,17 @@ export function playableAds(){
  observer.observe(stage)
  function deepLink(){
   const key=location.hash.slice(1)
-  if(!['sound-match','deal-play','playable'].includes(key))return
+  if(!['deal-play','ziggo-play','playable'].includes(key))return
   brand.value=key==='playable'?'unive-game':key
   selectCampaign()
  }
  window.addEventListener('hashchange',deepLink)
+ for(const link of document.querySelectorAll('a[href="#deal-play"],a[href="#ziggo-play"]')){
+  link.addEventListener('click',event=>{
+   if(location.hash!==link.hash||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+   event.preventDefault()
+   deepLink()
+  })
+ }
  deepLink()
 }
