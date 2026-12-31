@@ -171,12 +171,7 @@
 .hero-feed span{position:absolute;left:3cqw;top:54%;color:#ffab84;animation:swapRow 9s both}
 .hero-feed span+span{animation-direction:reverse}
 .ad-set .tower{top:3%}
-.pairs{background:#dd001b;color:white;text-align:center}
-.pairs span{display:inline-grid;place-items:center;background:white;width:30%;height:36%;margin:1%;border-radius:2cqw}
-.pairs img{width:92%;animation:pairFlip 3s infinite alternate}
-.pairs span:nth-of-type(2) img,.pairs span:nth-of-type(4) img{animation-delay:.65s}
-.pairs span:nth-of-type(3) img,.pairs span:nth-of-type(5) img{animation-delay:1.3s}
-@keyframes pairFlip{0%,15%{transform:rotateY(90deg)}45%,100%{transform:none}}
+.sheet.playable-cover{width:86%;height:88%;object-fit:contain;padding:0}
 .cut img{animation:headline 4s infinite alternate;min-width:145%;min-height:155%}
 .cut small{background:#121212cc;padding:1cqw;border-radius:1cqw}
 .cover{background:#ffcb45;text-align:left}
@@ -186,3 +181,20 @@
 .tools-demo span{background:var(--accent);color:white;padding:4cqw 0;text-align:center;font-weight:bold;animation:revealAd .5s backwards}
 .tools-demo span:nth-child(3n){background:#171715}
 .stage:before{pointer-events:none}.service-note{position:relative;z-index:1}
+
+/* Collapsed services preview. Live ad samples still use the second column. */
+.hero:has(.stage[hidden]){min-height:0}
+.hero .stage[hidden],.hero .controls[hidden]{display:none}
+@media(min-width:941px){
+ .hero:has(.stage[hidden]):has(#demo[hidden]) .intro{
+  grid-column:1/-1;display:grid;grid-template-columns:51% 49%;align-items:center
+ }
+ .hero .place{grid-column:1/-1}
+ .hero:has(.stage[hidden]):has(#demo[hidden]) h1{grid-row:2/4}
+ .hero:has(.stage[hidden]):has(#demo[hidden]) .intro p{margin:12px 0 0;max-width:32em}
+ .hero:has(.stage[hidden]):has(#demo[hidden]) .actions{margin-top:18px}
+}
+@media(max-width:940px){
+ .hero:has(.stage[hidden]):has(#demo[hidden]) .intro{grid-column:1/-1}
+ .hero:has(.stage[hidden]) .intro{padding-bottom:22px}
+}

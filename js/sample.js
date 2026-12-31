@@ -3,6 +3,7 @@ export function sampleAds(){
  const trigger=document.querySelector('#try-ads')
  const panel=document.querySelector('#demo')
  const stage=document.querySelector('.stage')
+ const servicesEnabled=!stage.hidden
  const controls=document.querySelector('.controls')
  const tabs=[...panel.querySelectorAll('[data-file]')]
  const holder=panel.querySelector('.demo-frame')
@@ -29,7 +30,7 @@ export function sampleAds(){
  }
  function toggle(show,restore=false){
   trigger.setAttribute('aria-expanded',String(show))
-  stage.hidden=controls.hidden=show
+  if(servicesEnabled)stage.hidden=controls.hidden=show
   panel.hidden=!show
   if(show){
    document.dispatchEvent(new Event('sampleopen'))

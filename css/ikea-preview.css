@@ -29,6 +29,9 @@
 .ikea-sizes [aria-pressed=false],.ikea-replay{background:white}
 .ikea-live{position:relative;flex:1 0 auto;min-height:clamp(280px,var(--height,282px),68vh);display:grid;place-items:center}
 .ikea-live iframe{position:absolute;left:50%;top:50%;border:none;max-width:none;box-shadow:0 12px 34px #17171520,0 0 0 1px #0001;background:white}
+.ikea-poster{position:relative;width:min(100%,440px);display:grid;place-items:center;isolation:isolate}
+.ikea-poster img{display:block;width:100%;max-height:250px;object-fit:contain;border-radius:12px}
+.ikea-poster button{position:absolute;bottom:12px;box-shadow:0 3px 16px #0004;min-height:44px}
 .ikea-bar{justify-content:space-between}
 .ikea-result{font-size:11px}
 @media(max-width:850px){

@@ -117,6 +117,9 @@ if(reduced.matches){
   replay.textContent='▷ Play preview'
   const start=document.createElement('button')
   start.textContent='▷ Play IKEA ad'
-  start.onclick=play
-  stage.append(start)
+  start.onclick=()=>{
+    play()
+    replay.focus({preventScroll:true})
+  }
+  get('poster').append(start)
 }else observer.observe(stage)

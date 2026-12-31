@@ -53,7 +53,7 @@ export function showcase(reduced,refresh,resize){
    b.setAttribute('aria-label',key+' ('+b.dataset.count+')')
   }
   reset.hidden=!search.value&&filter==='All'
-  total.textContent=visible.length?visible.length+' of '+all.length+' projects':'No matches. Try another format.'
+  total.textContent=visible.length?visible.length+' of '+all.length+' projects':'No projects match these filters.'
   refresh()
  }
  for(const b of buttons)b.onclick=()=>{

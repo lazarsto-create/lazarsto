@@ -14,7 +14,7 @@ setInterval(time,15000)
 let scroll
 let animateGrid
 showcase(reduced,()=>{scroll?.refresh();animateGrid?.()},()=>scroll?.refresh())
-campaignHero(reduced)
+if(document.querySelector('#intro .stage:not([hidden])'))campaignHero(reduced)
 if(!reduced.matches&&!navigator.connection?.saveData)Promise.all([import('https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js'),import('https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger.js')]).then(([{gsap},{ScrollTrigger}])=>{
  scroll=ScrollTrigger
  gsap.registerPlugin(ScrollTrigger)

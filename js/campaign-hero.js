@@ -3,14 +3,14 @@ export function campaignHero(reduced){
  const root=(document.documentElement.hasAttribute('data-source-preview')?'assets/':'')+'display/html5-ads/'
  const tabs=[...stage.querySelectorAll('button')]
  const notes=[
-  'I build HTML5 templates for Google Studio. One feed update can change products and prices across hundreds of ads.',
-  'I set budgets, target audiences and manage placements. I shift spend toward the ads that perform best.',
+  'I build feed-driven HTML5 templates. The IKEA carousel uses one CSV to display product names, images and prices across five native formats.',
+  'I support campaign setup and prepare creatives for the placements, markets and requirements in an approved media plan.',
   'I design and animate video ads for YouTube, Instagram and the web.',
-  'I design newsletters, segment audiences and schedule email campaigns in Klaviyo and similar platforms.',
-  'I build playable ads and interactive rich media. In Sound Match, shoppers pair speakers and choose a favorite.',
+  'I design modular newsletters for editorial, sponsored and lifecycle campaigns.',
+  'I build playable ads and interactive rich media. In Univé’s driving game, players steer with a swipe or the arrow keys.',
   'I use AI to explore visual directions, then refine images and video for each campaign.',
   'I design editorial illustrations, article covers and social graphics that make complex ideas easy to understand.',
-  'I build tools for creative teams. I helped develop Grid8 to turn one template and a product feed into 100+ ad variations.'
+  'I contributed feed-connected templates to Grid8 so teams could reuse designs across campaign variants.'
  ]
  const play=document.querySelector('#play'),figure=document.querySelector('#figure')
  let index=0,paused=reduced.matches,visible=true
@@ -29,7 +29,7 @@ export function campaignHero(reduced){
   const dir=root+'Ikea/'
   set.style.setProperty('--art','url("'+new URL(dir+'header_images/table.jpg',document.baseURI).href+'")')
   const rows=[['SANDSBERG','Dining table','€42.49',1],['LACK','Coffee table','€21.24',3]]
-  return '<div class="hero-feed">products.csv → 3 formats<span>SANDSBERG · €42.49</span><span>LACK · €21.24</span></div>'+['tower','square','wide'].map(format=>
+  return '<div class="hero-feed">products.csv · 3 of 5 formats<span>SANDSBERG · €42.49</span><span>LACK · €21.24</span></div>'+['tower','square','wide'].map(format=>
    '<div class="creative '+format+'"><div class="mark"><img alt="" src="'+dir+'ads/300x600/ikea.svg"></div><div class="ad-art">Room to gather.</div>'+
    rows.map(([name,desc,price,id])=>'<div class="variant"><img class="pack" alt="" src="'+dir+'csv/ikea-Tables-'+id+'.jpg"><div class="copy"><b>'+name+'</b>'+desc+'</div><div class="cost">'+price+'</div></div>').join('')+
    '<div class="shop">Shop now</div></div>').join('')
@@ -45,7 +45,7 @@ export function campaignHero(reduced){
   return '<div class="mailshot"><small>SEPHORA</small><div>In full bloom.</div><img alt="" src="assets/images/hero-jadore.jpg"><b>Dior J’adore</b><span>Discover the fragrance →</span></div><div class="send-plan">Klaviyo · Example<b>Fragrance fans</b>Scheduled · Fri 09:00</div>'
  }
  function playable(){
-  return '<div class="sheet pairs"><b>Sound Match</b>'+[0,1,2,1,2,0].map(i=>'<span><img alt="" src="'+root+'MediaMarkt-TV/images/'+['JBL-Flip-7','Marshall-Acton-III','JBL-Charge-6'][i]+'.webp"></span>').join('')+'</div>'
+  return '<img class="sheet playable-cover" src="assets/images/playable.jpg" alt="">'
  }
  function ai(){
   return ['Warm light','Soft violet','Clean lines'].map((label,i)=>'<div class="cut"><img alt="" src="'+root+'Sephora/headers/'+['scent-1','scent-2','skin-1'][i]+'.jpg"><small>'+label+'</small></div>').join('')
